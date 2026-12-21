@@ -1,0 +1,29 @@
+plugins {
+    id("java")
+}
+
+group = "net.mcauth"
+version = "1.0"
+
+repositories {
+    mavenLocal()
+    mavenCentral()
+    maven("https://repo.viaversion.com")
+}
+
+dependencies {
+    implementation("net.minestom:minestom:2026.09.12-26.2")
+    implementation("com.viaversion:viaminestom:1.0.0-SNAPSHOT")
+    implementation("dev.hollowcube:schem:2.0.1")
+    implementation("ch.qos.logback:logback-classic:1.6.10")
+    implementation("it.unimi.dsi:fastutil:8.5.19")
+    implementation("io.github.classgraph:classgraph:4.8.184")
+}
+
+java {
+    toolchain.languageVersion.set(JavaLanguageVersion.of(25))
+}
+
+tasks.test {
+    useJUnitPlatform()
+}

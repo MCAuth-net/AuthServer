@@ -1,0 +1,47 @@
+<configuration>
+    <!-- Info and below: normal color -->
+    <appender name="OUT" class="ch.qos.logback.core.ConsoleAppender">
+        <target>System.out</target>
+        <filter class="ch.qos.logback.classic.filter.LevelFilter">
+            <level>WARN</level>
+            <onMatch>DENY</onMatch>
+        </filter>
+        <filter class="ch.qos.logback.classic.filter.LevelFilter">
+            <level>ERROR</level>
+            <onMatch>DENY</onMatch>
+        </filter>
+        <encoder>
+            <pattern>[%d{HH:mm:ss}] [%level] %logger{0}: %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Warnings only: yellow -->
+    <appender name="WARN_OUT" class="ch.qos.logback.core.ConsoleAppender">
+        <target>System.out</target>
+        <filter class="ch.qos.logback.classic.filter.LevelFilter">
+            <level>WARN</level>
+            <onMatch>ACCEPT</onMatch>
+            <onMismatch>DENY</onMismatch>
+        </filter>
+        <encoder>
+            <pattern>%yellow([%d{HH:mm:ss}] [%level] %logger{0}: %msg%n%ex)</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Errors only: red -->
+    <appender name="ERR" class="ch.qos.logback.core.ConsoleAppender">
+        <target>System.err</target>
+        <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+            <level>ERROR</level>
+        </filter>
+        <encoder>
+            <pattern>%red([%d{HH:mm:ss}] [%level] %logger{0}: %msg%n%ex)</pattern>
+        </encoder>
+    </appender>
+
+    <root level="INFO">
+        <appender-ref ref="OUT"/>
+        <appender-ref ref="WARN_OUT"/>
+        <appender-ref ref="ERR"/>
+    </root>
+</configuration>
