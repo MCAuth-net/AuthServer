@@ -17,21 +17,56 @@ import net.minestom.server.instance.block.Block;
 import net.minestom.server.sound.SoundEvent;
 import net.minestom.server.timer.TaskSchedule;
 
-import java.util.HashMap;
 import java.util.function.Supplier;
 
 public class OptionsModern {
 
-    private static HashMap<Player, Boolean> canChose = new HashMap<>();
+    private boolean canChose;
+    private Player player;
+    private Instance instance;
 
-    public static void placeOptions(Player player) {
+    private Entity agreeTitle;
+    private Entity agreeDescription;
+    private Entity agreeButton;
+    private Entity agreeBackgroundX;
+    private Entity agreeBackgroundY;
+    private Entity agreeBackgroundZ;
+
+    private Entity denyTitle;
+    private Entity denyDescription;
+    private Entity denyButton;
+    private Entity denyBackgroundX;
+    private Entity denyBackgroundY;
+    private Entity denyBackgroundZ;
+
+    public OptionsModern(Player player) {
+
+        this.canChose = false;
+        this.player = player;
+        this.instance = player.getInstance();
+
+        this.agreeTitle = new Entity(EntityType.TEXT_DISPLAY);
+        this.agreeDescription = new Entity(EntityType.TEXT_DISPLAY);
+        this.agreeButton = new Entity(EntityType.BLOCK_DISPLAY);
+        this.agreeBackgroundX = new Entity(EntityType.BLOCK_DISPLAY);
+        this.agreeBackgroundY = new Entity(EntityType.BLOCK_DISPLAY);
+        this.agreeBackgroundZ = new Entity(EntityType.BLOCK_DISPLAY);
+
+        this.denyTitle = new Entity(EntityType.TEXT_DISPLAY);
+        this.denyDescription = new Entity(EntityType.TEXT_DISPLAY);
+        this.denyButton = new Entity(EntityType.BLOCK_DISPLAY);
+        this.denyBackgroundX = new Entity(EntityType.BLOCK_DISPLAY);
+        this.denyBackgroundY = new Entity(EntityType.BLOCK_DISPLAY);
+        this.denyBackgroundZ = new Entity(EntityType.BLOCK_DISPLAY);
+
+    }
+
+    public void place() {
 
         final int[] seconds = {3};
 
         Instance instance = player.getInstance();
         lockPlayer(player);
-
-        canChose.put(player, false);
 
         Entity title = new Entity(EntityType.TEXT_DISPLAY);
         Entity description = new Entity(EntityType.TEXT_DISPLAY);
@@ -84,7 +119,8 @@ public class OptionsModern {
                 if (first) {
 
                     first = false;
-                    return TaskSchedule.millis(750);
+                    updateDisplay();
+                    return TaskSchedule.seconds(1);
 
                 }
 
@@ -99,7 +135,8 @@ public class OptionsModern {
                     });
                     player.playSound(Sound.sound(SoundEvent.ITEM_TRIDENT_RETURN, Sound.Source.MASTER, 1.0f, 1.0f));
 
-                    canChose.put(player, true);
+                    canChose = true;
+                    updateDisplay();
 
                     return TaskSchedule.stop();
 
@@ -118,6 +155,8 @@ public class OptionsModern {
                 });
 
                 seconds[0]--;
+                updateDisplay();
+
                 return TaskSchedule.seconds(1);
 
             }
@@ -129,7 +168,7 @@ public class OptionsModern {
             @Override
             public TaskSchedule get() {
 
-                if (!canChose.getOrDefault(player, false)) return TaskSchedule.seconds(1);
+                if (!canChose) return TaskSchedule.seconds(1);
 
                 player.playSound(Sound.sound(SoundEvent.BLOCK_BEACON_AMBIENT, Sound.Source.MASTER, 0.6f, 1.0f));
 
@@ -139,70 +178,14 @@ public class OptionsModern {
 
         });
 
-        placeAgree(player);
-        placeDeny(player);
+        placeAgree();
+        placeDeny();
+
+        updateDisplay();
 
     }
 
-    public static void placeAgree(Player player) {
-
-        Instance instance = player.getInstance();
-
-        Entity agreeTitle = new Entity(EntityType.TEXT_DISPLAY);
-        Entity agreeDescription = new Entity(EntityType.TEXT_DISPLAY);
-        Entity agreeButton = new Entity(EntityType.BLOCK_DISPLAY);
-        Entity agreeBackgroundX = new Entity(EntityType.BLOCK_DISPLAY);
-        Entity agreeBackgroundY = new Entity(EntityType.BLOCK_DISPLAY);
-        Entity agreeBackgroundZ = new Entity(EntityType.BLOCK_DISPLAY);
-
-        agreeTitle.editEntityMeta(TextDisplayMeta.class, meta -> {
-
-            meta.setText(Component.text("Agree", TextColor.color(0x00ff00)));
-            meta.setShadow(true);
-            meta.setAlignment(TextDisplayMeta.Alignment.CENTER);
-            meta.setBillboardRenderConstraints(AbstractDisplayMeta.BillboardConstraints.FIXED);
-            meta.setScale(new Vec(1.3d));
-
-        });
-
-        agreeDescription.editEntityMeta(TextDisplayMeta.class, meta -> {
-
-            meta.setText(Component.text("Are you sure you\nwant to log in?"));
-            meta.setShadow(true);
-            meta.setAlignment(TextDisplayMeta.Alignment.CENTER);
-            meta.setBillboardRenderConstraints(AbstractDisplayMeta.BillboardConstraints.FIXED);
-            meta.setBackgroundColor(0x00000000);
-            meta.setScale(new Vec(1.1d));
-
-        });
-
-        agreeButton.editEntityMeta(BlockDisplayMeta.class, meta -> {
-
-            meta.setBlockState(canChose.getOrDefault(player, false) ? Block.EMERALD_BLOCK : Block.COAL_BLOCK);
-            meta.setScale(new Vec(2d));
-
-        });
-
-        agreeBackgroundX.editEntityMeta(BlockDisplayMeta.class, meta -> {
-
-            meta.setBlockState(Block.BLACK_CONCRETE);
-            meta.setScale(new Vec(2.2d, 2.2d, 0.001d));
-
-        });
-
-        agreeBackgroundY.editEntityMeta(BlockDisplayMeta.class, meta -> {
-
-            meta.setBlockState(Block.BLACK_CONCRETE);
-            meta.setScale(new Vec(2.2d, 0.001d, 2.2d));
-
-        });
-
-        agreeBackgroundZ.editEntityMeta(BlockDisplayMeta.class, meta -> {
-
-            meta.setBlockState(Block.BLACK_CONCRETE);
-            meta.setScale(new Vec(0.001d, 2.2d, 2.2d));
-
-        });
+    public void placeAgree() {
 
         agreeTitle.setNoGravity(true);
         agreeTitle.setInstance(instance, player.getPosition()
@@ -236,65 +219,7 @@ public class OptionsModern {
 
     }
 
-    public static void placeDeny(Player player) {
-
-        Instance instance = player.getInstance();
-
-        Entity denyTitle = new Entity(EntityType.TEXT_DISPLAY);
-        Entity denyDescription = new Entity(EntityType.TEXT_DISPLAY);
-        Entity denyButton = new Entity(EntityType.BLOCK_DISPLAY);
-        Entity denyBackgroundX = new Entity(EntityType.BLOCK_DISPLAY);
-        Entity denyBackgroundY = new Entity(EntityType.BLOCK_DISPLAY);
-        Entity denyBackgroundZ = new Entity(EntityType.BLOCK_DISPLAY);
-
-        denyTitle.editEntityMeta(TextDisplayMeta.class, meta -> {
-
-            meta.setText(Component.text("Decline", TextColor.color(0xff0000)));
-            meta.setShadow(true);
-            meta.setAlignment(TextDisplayMeta.Alignment.CENTER);
-            meta.setBillboardRenderConstraints(AbstractDisplayMeta.BillboardConstraints.FIXED);
-            meta.setScale(new Vec(1.3d));
-
-        });
-
-        denyDescription.editEntityMeta(TextDisplayMeta.class, meta -> {
-
-            meta.setText(Component.text("Decline if it was \nnot you."));
-            meta.setShadow(true);
-            meta.setAlignment(TextDisplayMeta.Alignment.CENTER);
-            meta.setBillboardRenderConstraints(AbstractDisplayMeta.BillboardConstraints.FIXED);
-            meta.setBackgroundColor(0x00000000);
-            meta.setScale(new Vec(1.1d));
-
-        });
-
-        denyButton.editEntityMeta(BlockDisplayMeta.class, meta -> {
-
-            meta.setBlockState(canChose.getOrDefault(player, false) ? Block.REDSTONE_BLOCK : Block.COAL_BLOCK);
-            meta.setScale(new Vec(2d));
-
-        });
-
-        denyBackgroundX.editEntityMeta(BlockDisplayMeta.class, meta -> {
-
-            meta.setBlockState(Block.BLACK_CONCRETE);
-            meta.setScale(new Vec(2.2d, 2.2d, 0.001d));
-
-        });
-
-        denyBackgroundY.editEntityMeta(BlockDisplayMeta.class, meta -> {
-
-            meta.setBlockState(Block.BLACK_CONCRETE);
-            meta.setScale(new Vec(2.2d, 0.001d, 2.2d));
-
-        });
-
-        denyBackgroundZ.editEntityMeta(BlockDisplayMeta.class, meta -> {
-
-            meta.setBlockState(Block.BLACK_CONCRETE);
-            meta.setScale(new Vec(0.001d, 2.2d, 2.2d));
-
-        });
+    public void placeDeny() {
 
         denyTitle.setNoGravity(true);
         denyTitle.setInstance(instance, player.getPosition()
@@ -328,14 +253,116 @@ public class OptionsModern {
 
     }
 
-    private static void lockPlayer(Player player) {
+    public void updateDisplay() {
+
+        agreeTitle.editEntityMeta(TextDisplayMeta.class, meta -> {
+
+            meta.setText(Component.text("Agree", TextColor.color(0x00ff00)));
+            meta.setShadow(true);
+            meta.setAlignment(TextDisplayMeta.Alignment.CENTER);
+            meta.setBillboardRenderConstraints(AbstractDisplayMeta.BillboardConstraints.FIXED);
+            meta.setScale(new Vec(1.3d));
+
+        });
+
+        agreeDescription.editEntityMeta(TextDisplayMeta.class, meta -> {
+
+            meta.setText(Component.text("Are you sure you\nwant to log in?"));
+            meta.setShadow(true);
+            meta.setAlignment(TextDisplayMeta.Alignment.CENTER);
+            meta.setBillboardRenderConstraints(AbstractDisplayMeta.BillboardConstraints.FIXED);
+            meta.setBackgroundColor(0x00000000);
+            meta.setScale(new Vec(1.1d));
+
+        });
+
+        agreeButton.editEntityMeta(BlockDisplayMeta.class, meta -> {
+
+            meta.setBlockState(canChose ? Block.EMERALD_BLOCK : Block.COAL_BLOCK);
+            meta.setScale(new Vec(2d));
+
+        });
+
+        agreeBackgroundX.editEntityMeta(BlockDisplayMeta.class, meta -> {
+
+            meta.setBlockState(Block.BLACK_CONCRETE);
+            meta.setScale(new Vec(2.2d, 2.2d, 0.001d));
+
+        });
+
+        agreeBackgroundY.editEntityMeta(BlockDisplayMeta.class, meta -> {
+
+            meta.setBlockState(Block.BLACK_CONCRETE);
+            meta.setScale(new Vec(2.2d, 0.001d, 2.2d));
+
+        });
+
+        agreeBackgroundZ.editEntityMeta(BlockDisplayMeta.class, meta -> {
+
+            meta.setBlockState(Block.BLACK_CONCRETE);
+            meta.setScale(new Vec(0.001d, 2.2d, 2.2d));
+
+        });
+
+        denyTitle.editEntityMeta(TextDisplayMeta.class, meta -> {
+
+            meta.setText(Component.text("Decline", TextColor.color(0xff0000)));
+            meta.setShadow(true);
+            meta.setAlignment(TextDisplayMeta.Alignment.CENTER);
+            meta.setBillboardRenderConstraints(AbstractDisplayMeta.BillboardConstraints.FIXED);
+            meta.setScale(new Vec(1.3d));
+
+        });
+
+        denyDescription.editEntityMeta(TextDisplayMeta.class, meta -> {
+
+            meta.setText(Component.text("Decline if it was \nnot you."));
+            meta.setShadow(true);
+            meta.setAlignment(TextDisplayMeta.Alignment.CENTER);
+            meta.setBillboardRenderConstraints(AbstractDisplayMeta.BillboardConstraints.FIXED);
+            meta.setBackgroundColor(0x00000000);
+            meta.setScale(new Vec(1.1d));
+
+        });
+
+        denyButton.editEntityMeta(BlockDisplayMeta.class, meta -> {
+
+            meta.setBlockState(canChose ? Block.REDSTONE_BLOCK : Block.COAL_BLOCK);
+            meta.setScale(new Vec(2d));
+
+        });
+
+        denyBackgroundX.editEntityMeta(BlockDisplayMeta.class, meta -> {
+
+            meta.setBlockState(Block.BLACK_CONCRETE);
+            meta.setScale(new Vec(2.2d, 2.2d, 0.001d));
+
+        });
+
+        denyBackgroundY.editEntityMeta(BlockDisplayMeta.class, meta -> {
+
+            meta.setBlockState(Block.BLACK_CONCRETE);
+            meta.setScale(new Vec(2.2d, 0.001d, 2.2d));
+
+        });
+
+        denyBackgroundZ.editEntityMeta(BlockDisplayMeta.class, meta -> {
+
+            meta.setBlockState(Block.BLACK_CONCRETE);
+            meta.setScale(new Vec(0.001d, 2.2d, 2.2d));
+
+        });
+
+    }
+
+    private void lockPlayer(Player player) {
 
         player.setFlying(true);
         player.setFlyingSpeed(0.0f);
 
     }
 
-    private static void unlockPlayer(Player player) {
+    private void unlockPlayer(Player player) {
 
         player.setFlying(false);
         player.setFlyingSpeed(1.0f);
