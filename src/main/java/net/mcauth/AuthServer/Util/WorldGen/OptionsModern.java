@@ -283,26 +283,37 @@ public class OptionsModern {
 
         });
 
-        agreeBackgroundX.editEntityMeta(BlockDisplayMeta.class, meta -> {
+        if (canChose) {
 
-            meta.setBlockState(Block.BLACK_CONCRETE);
-            meta.setScale(new Vec(2.2d, 2.2d, 0.001d));
+            agreeButton.editEntityMeta(BlockDisplayMeta.class, meta -> {
 
-        });
+                meta.setBlockState(canChose ? Block.EMERALD_BLOCK : Block.COAL_BLOCK);
+                meta.setScale(new Vec(2d));
 
-        agreeBackgroundY.editEntityMeta(BlockDisplayMeta.class, meta -> {
+            });
 
-            meta.setBlockState(Block.BLACK_CONCRETE);
-            meta.setScale(new Vec(2.2d, 0.001d, 2.2d));
+            agreeBackgroundX.editEntityMeta(BlockDisplayMeta.class, meta -> {
 
-        });
+                meta.setBlockState(Block.BLACK_CONCRETE);
+                meta.setScale(new Vec(2.2d, 2.2d, 0.001d));
 
-        agreeBackgroundZ.editEntityMeta(BlockDisplayMeta.class, meta -> {
+            });
 
-            meta.setBlockState(Block.BLACK_CONCRETE);
-            meta.setScale(new Vec(0.001d, 2.2d, 2.2d));
+            agreeBackgroundY.editEntityMeta(BlockDisplayMeta.class, meta -> {
 
-        });
+                meta.setBlockState(Block.BLACK_CONCRETE);
+                meta.setScale(new Vec(2.2d, 0.001d, 2.2d));
+
+            });
+
+            agreeBackgroundZ.editEntityMeta(BlockDisplayMeta.class, meta -> {
+
+                meta.setBlockState(Block.BLACK_CONCRETE);
+                meta.setScale(new Vec(0.001d, 2.2d, 2.2d));
+
+            });
+
+        }
 
         denyTitle.editEntityMeta(TextDisplayMeta.class, meta -> {
 
@@ -332,26 +343,30 @@ public class OptionsModern {
 
         });
 
-        denyBackgroundX.editEntityMeta(BlockDisplayMeta.class, meta -> {
+        if (canChose) {
 
-            meta.setBlockState(Block.BLACK_CONCRETE);
-            meta.setScale(new Vec(2.2d, 2.2d, 0.001d));
+            denyBackgroundX.editEntityMeta(BlockDisplayMeta.class, meta -> {
 
-        });
+                meta.setBlockState(Block.BLACK_CONCRETE);
+                meta.setScale(new Vec(2.2d, 2.2d, 0.001d));
 
-        denyBackgroundY.editEntityMeta(BlockDisplayMeta.class, meta -> {
+            });
 
-            meta.setBlockState(Block.BLACK_CONCRETE);
-            meta.setScale(new Vec(2.2d, 0.001d, 2.2d));
+            denyBackgroundY.editEntityMeta(BlockDisplayMeta.class, meta -> {
 
-        });
+                meta.setBlockState(Block.BLACK_CONCRETE);
+                meta.setScale(new Vec(2.2d, 0.001d, 2.2d));
 
-        denyBackgroundZ.editEntityMeta(BlockDisplayMeta.class, meta -> {
+            });
 
-            meta.setBlockState(Block.BLACK_CONCRETE);
-            meta.setScale(new Vec(0.001d, 2.2d, 2.2d));
+            denyBackgroundZ.editEntityMeta(BlockDisplayMeta.class, meta -> {
 
-        });
+                meta.setBlockState(Block.BLACK_CONCRETE);
+                meta.setScale(new Vec(0.001d, 2.2d, 2.2d));
+
+            });
+
+        }
 
     }
 
