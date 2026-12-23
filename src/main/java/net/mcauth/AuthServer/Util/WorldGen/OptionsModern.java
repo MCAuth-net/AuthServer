@@ -5,6 +5,8 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.Style;
 import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.text.format.TextDecoration;
+import net.minestom.server.collision.BoundingBox;
+import net.minestom.server.coordinate.Pos;
 import net.minestom.server.coordinate.Vec;
 import net.minestom.server.entity.Entity;
 import net.minestom.server.entity.EntityType;
@@ -17,9 +19,12 @@ import net.minestom.server.instance.block.Block;
 import net.minestom.server.sound.SoundEvent;
 import net.minestom.server.timer.TaskSchedule;
 
+import java.util.HashMap;
 import java.util.function.Supplier;
 
 public class OptionsModern {
+
+    public static HashMap<Player, OptionsModern> optionsModern = new HashMap<>();
 
     private boolean canChose;
     private Player player;
@@ -28,16 +33,10 @@ public class OptionsModern {
     private Entity agreeTitle;
     private Entity agreeDescription;
     private Entity agreeButton;
-    private Entity agreeBackgroundX;
-    private Entity agreeBackgroundY;
-    private Entity agreeBackgroundZ;
 
     private Entity denyTitle;
     private Entity denyDescription;
     private Entity denyButton;
-    private Entity denyBackgroundX;
-    private Entity denyBackgroundY;
-    private Entity denyBackgroundZ;
 
     public OptionsModern(Player player) {
 
@@ -48,16 +47,10 @@ public class OptionsModern {
         this.agreeTitle = new Entity(EntityType.TEXT_DISPLAY);
         this.agreeDescription = new Entity(EntityType.TEXT_DISPLAY);
         this.agreeButton = new Entity(EntityType.BLOCK_DISPLAY);
-        this.agreeBackgroundX = new Entity(EntityType.BLOCK_DISPLAY);
-        this.agreeBackgroundY = new Entity(EntityType.BLOCK_DISPLAY);
-        this.agreeBackgroundZ = new Entity(EntityType.BLOCK_DISPLAY);
 
         this.denyTitle = new Entity(EntityType.TEXT_DISPLAY);
         this.denyDescription = new Entity(EntityType.TEXT_DISPLAY);
         this.denyButton = new Entity(EntityType.BLOCK_DISPLAY);
-        this.denyBackgroundX = new Entity(EntityType.BLOCK_DISPLAY);
-        this.denyBackgroundY = new Entity(EntityType.BLOCK_DISPLAY);
-        this.denyBackgroundZ = new Entity(EntityType.BLOCK_DISPLAY);
 
     }
 
@@ -187,6 +180,13 @@ public class OptionsModern {
 
     public void placeAgree() {
 
+        agreeButton.editEntityMeta(BlockDisplayMeta.class, meta -> {
+
+            meta.setBlockState(canChose ? Block.EMERALD_BLOCK : Block.COAL_BLOCK);
+            meta.setScale(new Vec(2d));
+
+        });
+
         agreeTitle.setNoGravity(true);
         agreeTitle.setInstance(instance, player.getPosition()
                 .add(2.75d, 2.5d, 3.7d)
@@ -201,25 +201,18 @@ public class OptionsModern {
         agreeButton.setInstance(instance, player.getPosition()
                 .add(4.25d, -0.75d, 4.75d)
                 .withView(165.0f, 0f));
-
-        agreeBackgroundX.setNoGravity(true);
-        agreeBackgroundX.setInstance(instance, player.getPosition()
-                .add(4.35d, -0.85d, 4.85d)
-                .withView(165.0f, 0f));
-
-        agreeBackgroundY.setNoGravity(true);
-        agreeBackgroundY.setInstance(instance, player.getPosition()
-                .add(4.35d, -0.85d, 4.85d)
-                .withView(165.0f, 0f));
-
-        agreeBackgroundZ.setNoGravity(true);
-        agreeBackgroundZ.setInstance(instance, player.getPosition()
-                .add(4.35d, -0.85d, 4.85d)
-                .withView(165.0f, 0f));
+        agreeButton.setBoundingBox(new BoundingBox(2.2, 2.2, 2.2, Vec.ZERO));
 
     }
 
     public void placeDeny() {
+
+        denyButton.editEntityMeta(BlockDisplayMeta.class, meta -> {
+
+            meta.setBlockState(canChose ? Block.REDSTONE_BLOCK : Block.COAL_BLOCK);
+            meta.setScale(new Vec(2d));
+
+        });
 
         denyTitle.setNoGravity(true);
         denyTitle.setInstance(instance, player.getPosition()
@@ -235,21 +228,7 @@ public class OptionsModern {
         denyButton.setInstance(instance, player.getPosition()
                 .add(-2.318d, -0.75d, 5.268d)
                 .withView(-165.0f, 0f));
-
-        denyBackgroundX.setNoGravity(true);
-        denyBackgroundX.setInstance(instance, player.getPosition()
-                .add(-2.225d, -0.85d, 5.419d)
-                .withView(-165.0f, 0f));
-
-        denyBackgroundY.setNoGravity(true);
-        denyBackgroundY.setInstance(instance, player.getPosition()
-                .add(-2.225d, -0.85d, 5.419d)
-                .withView(-165.0f, 0f));
-
-        denyBackgroundZ.setNoGravity(true);
-        denyBackgroundZ.setInstance(instance, player.getPosition()
-                .add(-4.349d, -0.85d, 4.85d)
-                .withView(-165.0f, 0f));
+        denyButton.setBoundingBox(new BoundingBox(2.2, 2.2, 2.2, Vec.ZERO));
 
     }
 
@@ -276,40 +255,15 @@ public class OptionsModern {
 
         });
 
-        agreeButton.editEntityMeta(BlockDisplayMeta.class, meta -> {
-
-            meta.setBlockState(canChose ? Block.EMERALD_BLOCK : Block.COAL_BLOCK);
-            meta.setScale(new Vec(2d));
-
-        });
-
         if (canChose) {
+
+            boolean isLooking = isLookingAt(player, agreeButton);
 
             agreeButton.editEntityMeta(BlockDisplayMeta.class, meta -> {
 
                 meta.setBlockState(canChose ? Block.EMERALD_BLOCK : Block.COAL_BLOCK);
                 meta.setScale(new Vec(2d));
-
-            });
-
-            agreeBackgroundX.editEntityMeta(BlockDisplayMeta.class, meta -> {
-
-                meta.setBlockState(Block.BLACK_CONCRETE);
-                meta.setScale(new Vec(2.2d, 2.2d, 0.001d));
-
-            });
-
-            agreeBackgroundY.editEntityMeta(BlockDisplayMeta.class, meta -> {
-
-                meta.setBlockState(Block.BLACK_CONCRETE);
-                meta.setScale(new Vec(2.2d, 0.001d, 2.2d));
-
-            });
-
-            agreeBackgroundZ.editEntityMeta(BlockDisplayMeta.class, meta -> {
-
-                meta.setBlockState(Block.BLACK_CONCRETE);
-                meta.setScale(new Vec(0.001d, 2.2d, 2.2d));
+                meta.setHasGlowingEffect(isLooking);
 
             });
 
@@ -336,37 +290,37 @@ public class OptionsModern {
 
         });
 
-        denyButton.editEntityMeta(BlockDisplayMeta.class, meta -> {
-
-            meta.setBlockState(canChose ? Block.REDSTONE_BLOCK : Block.COAL_BLOCK);
-            meta.setScale(new Vec(2d));
-
-        });
-
         if (canChose) {
 
-            denyBackgroundX.editEntityMeta(BlockDisplayMeta.class, meta -> {
+            boolean isLooking = isLookingAt(player, denyButton);
 
-                meta.setBlockState(Block.BLACK_CONCRETE);
-                meta.setScale(new Vec(2.2d, 2.2d, 0.001d));
+            denyButton.editEntityMeta(BlockDisplayMeta.class, meta -> {
 
-            });
-
-            denyBackgroundY.editEntityMeta(BlockDisplayMeta.class, meta -> {
-
-                meta.setBlockState(Block.BLACK_CONCRETE);
-                meta.setScale(new Vec(2.2d, 0.001d, 2.2d));
-
-            });
-
-            denyBackgroundZ.editEntityMeta(BlockDisplayMeta.class, meta -> {
-
-                meta.setBlockState(Block.BLACK_CONCRETE);
-                meta.setScale(new Vec(0.001d, 2.2d, 2.2d));
+                meta.setBlockState(canChose ? Block.REDSTONE_BLOCK : Block.COAL_BLOCK);
+                meta.setScale(new Vec(2d));
+                meta.setHasGlowingEffect(isLooking);
 
             });
 
         }
+
+    }
+
+    public Entity getAgreeButton() {
+
+        return agreeButton;
+
+    }
+
+    public Entity getDenyButton() {
+
+        return denyButton;
+
+    }
+
+    public boolean isOn() {
+
+        return isLookingAt(player, denyButton) || isLookingAt(player, agreeButton);
 
     }
 
@@ -381,6 +335,21 @@ public class OptionsModern {
 
         player.setFlying(false);
         player.setFlyingSpeed(1.0f);
+
+    }
+
+    public static boolean isLookingAt(Player player, Entity button) {
+
+        Pos pos = button.getPosition();
+        double yaw = Math.toRadians(pos.yaw());
+
+        double x = pos.x() + Math.cos(yaw) - Math.sin(yaw);
+        double z = pos.z() + Math.sin(yaw) + Math.cos(yaw);
+
+        BoundingBox box = new BoundingBox(2, 2, 2, new Vec(-1, 0, -1));
+        Vec eye = player.getPosition().add(0, player.getEyeHeight(), 0).asVec();
+
+        return box.boundingBoxRayIntersectionCheck(eye, player.getPosition().direction(), new Pos(x, pos.y(), z));
 
     }
 

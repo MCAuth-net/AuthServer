@@ -29,8 +29,10 @@ public class WorldManageEvent {
 
         if (!event.isFirstSpawn()) return;
 
-        OptionsModern options = new OptionsModern(event.getPlayer());
+        Player player = event.getPlayer();
 
+        OptionsModern options = new OptionsModern(player);
+        OptionsModern.optionsModern.put(player, options);
         options.place();
 
     }
