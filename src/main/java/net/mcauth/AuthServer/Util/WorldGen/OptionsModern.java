@@ -128,7 +128,7 @@ public class OptionsModern {
         cancelButton.setInstance(instance, player.getPosition()
                 .add(0.0d, 0.5d, 0.75d)
                 .withView(180.0f, -25.0f));
-        cancelButton.setBoundingBox(new BoundingBox(0.9, 0.25, 0.2, new Vec(-0.45, -0.1, -0.1d)));
+        cancelButton.setBoundingBox(new BoundingBox(0.7, 0.2, 0.1, new Vec(-0.35, 0.4, -0.1d)));
 
         player.scheduler().submitTask(new Supplier<>() {
 
@@ -292,7 +292,6 @@ public class OptionsModern {
                 meta.setText(Component.text("CANCEL", TextColor.color(isLooking ? 0xffffffff : 0xffffaaaa)));
                 meta.setBackgroundColor(isLooking ? 0x77ff4444 : 0x77ff0000);
                 meta.setShadow(true);
-                meta.setTranslation(new Vec(0.0d, -0.1d, 0.0d));
 
             });
 
@@ -389,13 +388,13 @@ public class OptionsModern {
 
         title.editEntityMeta(TextDisplayMeta.class, meta -> {
 
-            meta.setTextOpacity((byte) 0);
+            meta.setTextOpacity((byte) 4);
 
         });
 
         description.editEntityMeta(TextDisplayMeta.class, meta -> {
 
-            meta.setTextOpacity((byte) 0);
+            meta.setTextOpacity((byte) 4);
 
         });
 
@@ -420,17 +419,17 @@ public class OptionsModern {
 
         agreeButton.editEntityMeta(BlockDisplayMeta.class, meta -> {
 
-            meta.setScale(new Vec(1.75d));
+            meta.setScale(new Vec(1.25d));
             meta.setTransformationInterpolationStartDelta(1);
             meta.setTransformationInterpolationDuration(5);
             meta.setPosRotInterpolationDuration(5);
-            meta.setTranslation(new Vec(3.35, 0.8d, 1.5d));
+            meta.setTranslation(new Vec(3.6, 1.5d, 1.5d));
 
         });
 
         cancelButton.editEntityMeta(TextDisplayMeta.class, meta -> {
 
-            meta.setTranslation(new Vec(0.0d, -0.1d, 0.0d));
+            meta.setTranslation(new Vec(0.0d, 0.25d, 0.0d));
 
         });
 
@@ -454,18 +453,6 @@ public class OptionsModern {
     }
 
     public void clickCancel() {
-
-        title.editEntityMeta(TextDisplayMeta.class, meta -> {
-
-            meta.setTextOpacity((byte) 4);
-
-        });
-
-        description.editEntityMeta(TextDisplayMeta.class, meta -> {
-
-            meta.setTextOpacity((byte) 4);
-
-        });
 
         agreeTitle.editEntityMeta(TextDisplayMeta.class, meta -> {
 
@@ -499,6 +486,18 @@ public class OptionsModern {
         cancelButton.editEntityMeta(TextDisplayMeta.class, meta -> {
 
             meta.setTranslation(new Vec(0.0d, -1.0d, 0.0d));
+
+        });
+
+        title.editEntityMeta(TextDisplayMeta.class, meta -> {
+
+            meta.setTextOpacity((byte) -1);
+
+        });
+
+        description.editEntityMeta(TextDisplayMeta.class, meta -> {
+
+            meta.setTextOpacity((byte) -1);
 
         });
 
