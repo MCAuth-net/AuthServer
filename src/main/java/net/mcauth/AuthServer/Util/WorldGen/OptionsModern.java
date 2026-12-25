@@ -77,6 +77,16 @@ public class OptionsModern {
         Instance instance = player.getInstance();
         lockPlayer(player);
 
+        title.setNoGravity(true);
+        title.setInstance(instance, player.getPosition()
+                .add(0.0d, 3.5d, 5.0d)
+                .withView(180.0f, 10.0f));
+
+        description.setNoGravity(true);
+        description.setInstance(instance, player.getPosition()
+                .add(0.0d, 2.8d, 5.0d)
+                .withView(180.0f, 10.0f));
+
         title.editEntityMeta(TextDisplayMeta.class, meta -> {
 
             meta.setText(Component.text("Welcome to ", Style.style(TextDecoration.BOLD))
@@ -86,6 +96,8 @@ public class OptionsModern {
             meta.setAlignment(TextDisplayMeta.Alignment.CENTER);
             meta.setBillboardRenderConstraints(AbstractDisplayMeta.BillboardConstraints.FIXED);
             meta.setBackgroundColor(0x00000000);
+            meta.setTransformationInterpolationDuration(10);
+            meta.setTransformationInterpolationStartDelta(0);
             meta.setScale(new Vec(2.0d));
 
         });
@@ -101,6 +113,8 @@ public class OptionsModern {
             meta.setAlignment(TextDisplayMeta.Alignment.CENTER);
             meta.setBillboardRenderConstraints(AbstractDisplayMeta.BillboardConstraints.FIXED);
             meta.setBackgroundColor(0x00000000);
+            meta.setTransformationInterpolationDuration(10);
+            meta.setTransformationInterpolationStartDelta(0);
             meta.setScale(new Vec(1.5d));
 
         });
@@ -113,16 +127,6 @@ public class OptionsModern {
             meta.setTranslation(new Vec(0.0d, -1.0d, 0.0d));
 
         });
-
-        title.setNoGravity(true);
-        title.setInstance(instance, player.getPosition()
-                .add(0.0d, 3.5d, 5.0d)
-                .withView(180.0f, 10.0f));
-
-        description.setNoGravity(true);
-        description.setInstance(instance, player.getPosition()
-                .add(0.0d, 2.8d, 5.0d)
-                .withView(180.0f, 10.0f));
 
         cancelButton.setNoGravity(true);
         cancelButton.setInstance(instance, player.getPosition()
@@ -388,13 +392,17 @@ public class OptionsModern {
 
         title.editEntityMeta(TextDisplayMeta.class, meta -> {
 
-            meta.setTextOpacity((byte) 4);
+            meta.setTransformationInterpolationDuration(5);
+            meta.setTransformationInterpolationStartDelta(0);
+            meta.setScale(Vec.ZERO);
 
         });
 
         description.editEntityMeta(TextDisplayMeta.class, meta -> {
 
-            meta.setTextOpacity((byte) 4);
+            meta.setTransformationInterpolationDuration(5);
+            meta.setTransformationInterpolationStartDelta(0);
+            meta.setScale(Vec.ZERO);
 
         });
 
@@ -491,13 +499,17 @@ public class OptionsModern {
 
         title.editEntityMeta(TextDisplayMeta.class, meta -> {
 
-            meta.setTextOpacity((byte) -1);
+            meta.setTransformationInterpolationDuration(5);
+            meta.setTransformationInterpolationStartDelta(0);
+            meta.setScale(new Vec(2.0d));
 
         });
 
         description.editEntityMeta(TextDisplayMeta.class, meta -> {
 
-            meta.setTextOpacity((byte) -1);
+            meta.setTransformationInterpolationDuration(5);
+            meta.setTransformationInterpolationStartDelta(0);
+            meta.setScale(new Vec(1.5d));
 
         });
 
