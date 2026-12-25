@@ -342,7 +342,6 @@ public class OptionsModern {
             denyButton.editEntityMeta(BlockDisplayMeta.class, meta -> {
 
                 meta.setBlockState(canChose ? Block.REDSTONE_BLOCK : Block.COAL_BLOCK);
-                meta.setScale(new Vec(onDeny ? 1.75d : 2.0d));
                 meta.setHasGlowingEffect(isLooking);
 
             });
@@ -435,6 +434,35 @@ public class OptionsModern {
 
         });
 
+        denyTitle.editEntityMeta(TextDisplayMeta.class, meta -> {
+
+            meta.setTransformationInterpolationStartDelta(1);
+            meta.setTransformationInterpolationDuration(5);
+            meta.setPosRotInterpolationDuration(5);
+            meta.setTranslation(new Vec(-2.75d, -0.5d, -2.0d));
+
+        });
+
+        denyDescription.editEntityMeta(TextDisplayMeta.class, meta -> {
+
+            meta.setTransformationInterpolationStartDelta(1);
+            meta.setTransformationInterpolationDuration(5);
+            meta.setPosRotInterpolationDuration(5);
+            meta.setScale(new Vec(0.75));
+            meta.setTranslation(new Vec(-2.75d, -0.5d, -2.0d));
+
+        });
+
+        denyButton.editEntityMeta(BlockDisplayMeta.class, meta -> {
+
+            meta.setScale(new Vec(1.0d));
+            meta.setTransformationInterpolationStartDelta(1);
+            meta.setTransformationInterpolationDuration(5);
+            meta.setPosRotInterpolationDuration(5);
+            meta.setTranslation(new Vec(-3.0d, 0.5d, -2.0d));
+
+        });
+
         cancelButton.editEntityMeta(TextDisplayMeta.class, meta -> {
 
             meta.setTranslation(new Vec(0.0d, 0.25d, 0.0d));
@@ -482,6 +510,35 @@ public class OptionsModern {
         });
 
         agreeButton.editEntityMeta(BlockDisplayMeta.class, meta -> {
+
+            meta.setScale(new Vec(2d));
+            meta.setTransformationInterpolationStartDelta(1);
+            meta.setTransformationInterpolationDuration(5);
+            meta.setPosRotInterpolationDuration(5);
+            meta.setTranslation(Vec.ZERO);
+
+        });
+
+        denyTitle.editEntityMeta(TextDisplayMeta.class, meta -> {
+
+            meta.setTransformationInterpolationStartDelta(1);
+            meta.setTransformationInterpolationDuration(5);
+            meta.setPosRotInterpolationDuration(5);
+            meta.setTranslation(Vec.ZERO);
+
+        });
+
+        denyDescription.editEntityMeta(TextDisplayMeta.class, meta -> {
+
+            meta.setTransformationInterpolationStartDelta(1);
+            meta.setTransformationInterpolationDuration(5);
+            meta.setPosRotInterpolationDuration(5);
+            meta.setScale(new Vec(1.0d));
+            meta.setTranslation(Vec.ZERO);
+
+        });
+
+        denyButton.editEntityMeta(BlockDisplayMeta.class, meta -> {
 
             meta.setScale(new Vec(2d));
             meta.setTransformationInterpolationStartDelta(1);
