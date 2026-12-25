@@ -30,6 +30,13 @@ public class OptionsModern {
     private Player player;
     private Instance instance;
 
+    private boolean onAgree;
+    private boolean onDeny;
+    private boolean inTransition;
+
+    private Entity title;
+    private Entity description;
+
     private Entity agreeTitle;
     private Entity agreeDescription;
     private Entity agreeButton;
@@ -38,11 +45,18 @@ public class OptionsModern {
     private Entity denyDescription;
     private Entity denyButton;
 
+    private Entity cancelButton;
+
     public OptionsModern(Player player) {
 
         this.canChose = false;
         this.player = player;
         this.instance = player.getInstance();
+
+        this.inTransition = false;
+
+        this.title = new Entity(EntityType.TEXT_DISPLAY);
+        this.description = new Entity(EntityType.TEXT_DISPLAY);
 
         this.agreeTitle = new Entity(EntityType.TEXT_DISPLAY);
         this.agreeDescription = new Entity(EntityType.TEXT_DISPLAY);
@@ -52,6 +66,8 @@ public class OptionsModern {
         this.denyDescription = new Entity(EntityType.TEXT_DISPLAY);
         this.denyButton = new Entity(EntityType.BLOCK_DISPLAY);
 
+        this.cancelButton = new Entity(EntityType.TEXT_DISPLAY);
+
     }
 
     public void place() {
@@ -60,9 +76,6 @@ public class OptionsModern {
 
         Instance instance = player.getInstance();
         lockPlayer(player);
-
-        Entity title = new Entity(EntityType.TEXT_DISPLAY);
-        Entity description = new Entity(EntityType.TEXT_DISPLAY);
 
         title.editEntityMeta(TextDisplayMeta.class, meta -> {
 
@@ -92,15 +105,30 @@ public class OptionsModern {
 
         });
 
+        cancelButton.editEntityMeta(TextDisplayMeta.class, meta -> {
+
+            meta.setText(Component.text("CANCEL", TextColor.color(0xffffaaaa)));
+            meta.setBackgroundColor(0x77ff0000);
+            meta.setShadow(true);
+            meta.setTranslation(new Vec(0.0d, -1.0d, 0.0d));
+
+        });
+
         title.setNoGravity(true);
         title.setInstance(instance, player.getPosition()
                 .add(0.0d, 3.5d, 5.0d)
-                .withView(180.0f, 10f));
+                .withView(180.0f, 10.0f));
 
         description.setNoGravity(true);
         description.setInstance(instance, player.getPosition()
                 .add(0.0d, 2.8d, 5.0d)
-                .withView(180.0f, 10f));
+                .withView(180.0f, 10.0f));
+
+        cancelButton.setNoGravity(true);
+        cancelButton.setInstance(instance, player.getPosition()
+                .add(0.0d, 0.5d, 0.75d)
+                .withView(180.0f, -25.0f));
+        cancelButton.setBoundingBox(new BoundingBox(0.9, 0.25, 0.2, new Vec(-0.45, -0.1, -0.1d)));
 
         player.scheduler().submitTask(new Supplier<>() {
 
@@ -163,7 +191,7 @@ public class OptionsModern {
 
                 if (!canChose) return TaskSchedule.seconds(1);
 
-                player.playSound(Sound.sound(SoundEvent.BLOCK_BEACON_AMBIENT, Sound.Source.MASTER, 0.6f, 1.0f));
+                player.playSound(Sound.sound(SoundEvent.BLOCK_BEACON_AMBIENT, Sound.Source.MASTER, 0.3f, 1.0f));
 
                 return TaskSchedule.seconds(5);
 
@@ -184,6 +212,27 @@ public class OptionsModern {
 
             meta.setBlockState(canChose ? Block.EMERALD_BLOCK : Block.COAL_BLOCK);
             meta.setScale(new Vec(2d));
+
+        });
+
+        agreeTitle.editEntityMeta(TextDisplayMeta.class, meta -> {
+
+            meta.setText(Component.text("Agree", TextColor.color(0x00ff00)));
+            meta.setShadow(true);
+            meta.setAlignment(TextDisplayMeta.Alignment.CENTER);
+            meta.setBillboardRenderConstraints(AbstractDisplayMeta.BillboardConstraints.FIXED);
+            meta.setScale(new Vec(1.3d));
+
+        });
+
+        agreeDescription.editEntityMeta(TextDisplayMeta.class, meta -> {
+
+            meta.setText(Component.text("Are you sure you\nwant to log in?"));
+            meta.setShadow(true);
+            meta.setAlignment(TextDisplayMeta.Alignment.CENTER);
+            meta.setBillboardRenderConstraints(AbstractDisplayMeta.BillboardConstraints.FIXED);
+            meta.setBackgroundColor(0x00000000);
+            meta.setScale(new Vec(1.1d));
 
         });
 
@@ -234,26 +283,20 @@ public class OptionsModern {
 
     public void updateDisplay() {
 
-        agreeTitle.editEntityMeta(TextDisplayMeta.class, meta -> {
+        if (hasChosen()) {
 
-            meta.setText(Component.text("Agree", TextColor.color(0x00ff00)));
-            meta.setShadow(true);
-            meta.setAlignment(TextDisplayMeta.Alignment.CENTER);
-            meta.setBillboardRenderConstraints(AbstractDisplayMeta.BillboardConstraints.FIXED);
-            meta.setScale(new Vec(1.3d));
+            boolean isLooking = isLookingAt(player, cancelButton);
 
-        });
+            cancelButton.editEntityMeta(TextDisplayMeta.class, meta -> {
 
-        agreeDescription.editEntityMeta(TextDisplayMeta.class, meta -> {
+                meta.setText(Component.text("CANCEL", TextColor.color(isLooking ? 0xffffffff : 0xffffaaaa)));
+                meta.setBackgroundColor(isLooking ? 0x77ff4444 : 0x77ff0000);
+                meta.setShadow(true);
+                meta.setTranslation(new Vec(0.0d, -0.1d, 0.0d));
 
-            meta.setText(Component.text("Are you sure you\nwant to log in?"));
-            meta.setShadow(true);
-            meta.setAlignment(TextDisplayMeta.Alignment.CENTER);
-            meta.setBillboardRenderConstraints(AbstractDisplayMeta.BillboardConstraints.FIXED);
-            meta.setBackgroundColor(0x00000000);
-            meta.setScale(new Vec(1.1d));
+            });
 
-        });
+        }
 
         if (canChose) {
 
@@ -262,7 +305,6 @@ public class OptionsModern {
             agreeButton.editEntityMeta(BlockDisplayMeta.class, meta -> {
 
                 meta.setBlockState(canChose ? Block.EMERALD_BLOCK : Block.COAL_BLOCK);
-                meta.setScale(new Vec(2d));
                 meta.setHasGlowingEffect(isLooking);
 
             });
@@ -297,7 +339,7 @@ public class OptionsModern {
             denyButton.editEntityMeta(BlockDisplayMeta.class, meta -> {
 
                 meta.setBlockState(canChose ? Block.REDSTONE_BLOCK : Block.COAL_BLOCK);
-                meta.setScale(new Vec(2d));
+                meta.setScale(new Vec(onDeny ? 1.75d : 2.0d));
                 meta.setHasGlowingEffect(isLooking);
 
             });
@@ -318,9 +360,163 @@ public class OptionsModern {
 
     }
 
-    public boolean isOn() {
+    public Entity getCancelButton() {
 
-        return isLookingAt(player, denyButton) || isLookingAt(player, agreeButton);
+        return cancelButton;
+
+    }
+
+    public boolean isOn()  {
+
+        return isOn(player.getPosition());
+
+    }
+
+    public boolean isOn(Pos position) {
+
+        return isLookingAt(player, position, agreeButton) || isLookingAt(player, position, denyButton) || (isLookingAt(player, position, cancelButton) && hasChosen());
+
+    }
+
+    public void clickAgree() {
+
+        if (!canChose || onAgree || onDeny) return;
+
+        this.onAgree = true;
+        this.onDeny = false;
+
+        updateDisplay();
+
+        title.editEntityMeta(TextDisplayMeta.class, meta -> {
+
+            meta.setTextOpacity((byte) 0);
+
+        });
+
+        description.editEntityMeta(TextDisplayMeta.class, meta -> {
+
+            meta.setTextOpacity((byte) 0);
+
+        });
+
+        agreeTitle.editEntityMeta(TextDisplayMeta.class, meta -> {
+
+            meta.setTransformationInterpolationStartDelta(1);
+            meta.setTransformationInterpolationDuration(5);
+            meta.setPosRotInterpolationDuration(5);
+            meta.setTranslation(new Vec(2.75d, 1.0d, 1.6d));
+
+        });
+
+        agreeDescription.editEntityMeta(TextDisplayMeta.class, meta -> {
+
+            meta.setTransformationInterpolationStartDelta(1);
+            meta.setTransformationInterpolationDuration(5);
+            meta.setPosRotInterpolationDuration(5);
+            meta.setScale(new Vec(0.75));
+            meta.setTranslation(new Vec(2.75d, 0.70d, 1.6d));
+
+        });
+
+        agreeButton.editEntityMeta(BlockDisplayMeta.class, meta -> {
+
+            meta.setScale(new Vec(1.75d));
+            meta.setTransformationInterpolationStartDelta(1);
+            meta.setTransformationInterpolationDuration(5);
+            meta.setPosRotInterpolationDuration(5);
+            meta.setTranslation(new Vec(3.35, 0.8d, 1.5d));
+
+        });
+
+        cancelButton.editEntityMeta(TextDisplayMeta.class, meta -> {
+
+            meta.setTranslation(new Vec(0.0d, -0.1d, 0.0d));
+
+        });
+
+        agreeTitle.setView(180.0f, 30.0f);
+        agreeDescription.setView(180.0f, 15.0f);
+
+        player.playSound(Sound.sound(SoundEvent.BLOCK_RESPAWN_ANCHOR_CHARGE, Sound.Source.MASTER, 0.75f, 1.0f));
+
+        agreeButton.teleport(agreeButton.getPosition()
+                .withView(180.0f, 0.0f));
+
+        updateDisplay();
+
+    }
+
+    public void clickDeny() {
+
+        this.onDeny = true;
+        this.onAgree = false;
+
+    }
+
+    public void clickCancel() {
+
+        title.editEntityMeta(TextDisplayMeta.class, meta -> {
+
+            meta.setTextOpacity((byte) 4);
+
+        });
+
+        description.editEntityMeta(TextDisplayMeta.class, meta -> {
+
+            meta.setTextOpacity((byte) 4);
+
+        });
+
+        agreeTitle.editEntityMeta(TextDisplayMeta.class, meta -> {
+
+            meta.setTransformationInterpolationStartDelta(1);
+            meta.setTransformationInterpolationDuration(5);
+            meta.setPosRotInterpolationDuration(5);
+            meta.setTranslation(Vec.ZERO);
+
+        });
+
+        agreeDescription.editEntityMeta(TextDisplayMeta.class, meta -> {
+
+            meta.setTransformationInterpolationStartDelta(1);
+            meta.setTransformationInterpolationDuration(5);
+            meta.setPosRotInterpolationDuration(5);
+            meta.setScale(new Vec(1.0d));
+            meta.setTranslation(Vec.ZERO);
+
+        });
+
+        agreeButton.editEntityMeta(BlockDisplayMeta.class, meta -> {
+
+            meta.setScale(new Vec(2d));
+            meta.setTransformationInterpolationStartDelta(1);
+            meta.setTransformationInterpolationDuration(5);
+            meta.setPosRotInterpolationDuration(5);
+            meta.setTranslation(Vec.ZERO);
+
+        });
+
+        cancelButton.editEntityMeta(TextDisplayMeta.class, meta -> {
+
+            meta.setTranslation(new Vec(0.0d, -1.0d, 0.0d));
+
+        });
+
+        agreeTitle.setInstance(instance, agreeTitle.getPosition()
+                .withView(165.0f, 0f));
+
+        agreeDescription.setInstance(instance, agreeDescription.getPosition()
+                .withView(165.0f, 0f));
+
+        agreeButton.setInstance(instance, agreeButton.getPosition()
+                .withView(165.0f, 0f));
+
+        this.onDeny = false;
+        this.onAgree = false;
+
+        player.playSound(Sound.sound(SoundEvent.BLOCK_BEACON_DEACTIVATE, Sound.Source.MASTER, 0.75f, 1.0f));
+
+        updateDisplay();
 
     }
 
@@ -338,18 +534,41 @@ public class OptionsModern {
 
     }
 
+    public boolean hasChosen() {
+
+        return onAgree || onDeny;
+
+    }
+
     public static boolean isLookingAt(Player player, Entity button) {
 
-        Pos pos = button.getPosition();
-        double yaw = Math.toRadians(pos.yaw());
+        return isLookingAt(player, player.getPosition(), button);
 
+    }
+
+    public static boolean isLookingAt(Player player, Pos view, Entity button) {
+
+        Vec eye = view.asVec().add(0, player.getEyeHeight(), 0);
+        Pos pos = button.getPosition();
+
+        if (button.getEntityType() != EntityType.BLOCK_DISPLAY) {
+
+            return button.getBoundingBox().boundingBoxRayIntersectionCheck(eye, view.direction(), pos);
+
+        }
+
+        double yaw = Math.toRadians(pos.yaw());
         double x = pos.x() + Math.cos(yaw) - Math.sin(yaw);
         double z = pos.z() + Math.sin(yaw) + Math.cos(yaw);
 
         BoundingBox box = new BoundingBox(2, 2, 2, new Vec(-1, 0, -1));
-        Vec eye = player.getPosition().add(0, player.getEyeHeight(), 0).asVec();
+        return box.boundingBoxRayIntersectionCheck(eye, view.direction(), new Pos(x, pos.y(), z));
 
-        return box.boundingBoxRayIntersectionCheck(eye, player.getPosition().direction(), new Pos(x, pos.y(), z));
+    }
+
+    public void updateOnChange() {
+
+        if (!isOn(player.getPreviousPosition()) && isOn() || isOn(player.getPreviousPosition()) && !isOn()) updateDisplay();
 
     }
 
