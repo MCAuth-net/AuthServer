@@ -1,6 +1,5 @@
 package net.mcauth.AuthServer.Event;
 
-import com.viaversion.viaversion.api.type.types.misc.SoundEventType;
 import net.kyori.adventure.sound.Sound;
 import net.mcauth.AuthServer.Util.Event.Event;
 import net.mcauth.AuthServer.Util.WorldGen.OptionsModern;
@@ -19,7 +18,7 @@ public class MenuInteractEvent {
 
         if (event.getNewPosition().sameView(player.getPreviousPosition())) return;
 
-        if (options.isNewUpdate()) player.playSound(Sound.sound(SoundEvent.UI_BUTTON_CLICK, Sound.Source.MASTER, 0.5f, 1.0f));
+        if (options.shouldSoundUpdate()) player.playSound(Sound.sound(SoundEvent.UI_BUTTON_CLICK, Sound.Source.MASTER, 0.25f, 1.0f));
 
         options.updateOnChange();
 

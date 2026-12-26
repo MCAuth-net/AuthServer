@@ -736,6 +736,7 @@ public class OptionsModern {
         this.canChose = true;
 
         player.playSound(Sound.sound(SoundEvent.BLOCK_BEACON_DEACTIVATE, Sound.Source.MASTER, 0.75f, 1.0f));
+        player.playSound(Sound.sound(SoundEvent.ENTITY_EXPERIENCE_ORB_PICKUP, Sound.Source.MASTER, 0.25f, 1.0f));
 
         updateDisplay();
 
@@ -796,6 +797,12 @@ public class OptionsModern {
     public boolean isNewUpdate() {
 
         return !isOn(player.getPreviousPosition()) && isOn() || isOn(player.getPreviousPosition()) && !isOn();
+
+    }
+
+    public boolean shouldSoundUpdate() {
+
+        return !isOn(player.getPreviousPosition()) && isOn(player.getPosition());
 
     }
 
