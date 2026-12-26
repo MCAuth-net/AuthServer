@@ -403,7 +403,7 @@ public class OptionsModern {
 
     public boolean isOn(Pos position) {
 
-        return isLookingAt(player, position, agreeButton) || isLookingAt(player, position, denyButton) || (isLookingAt(player, position, cancelButton) && hasChosen()) || (isLookingAt(player, position, confirmButton) && hasChosen());
+        return (isLookingAt(player, position, agreeButton) || isLookingAt(player, position, denyButton)) && canChose || (isLookingAt(player, position, cancelButton) || isLookingAt(player, position, confirmButton)) && hasChosen();
 
     }
 
@@ -790,6 +790,12 @@ public class OptionsModern {
     public void updateOnChange() {
 
         if (!isOn(player.getPreviousPosition()) && isOn() || isOn(player.getPreviousPosition()) && !isOn()) updateDisplay();
+
+    }
+
+    public boolean isNewUpdate() {
+
+        return !isOn(player.getPreviousPosition()) && isOn() || isOn(player.getPreviousPosition()) && !isOn();
 
     }
 

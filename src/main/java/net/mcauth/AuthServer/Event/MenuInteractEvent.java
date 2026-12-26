@@ -1,10 +1,13 @@
 package net.mcauth.AuthServer.Event;
 
+import com.viaversion.viaversion.api.type.types.misc.SoundEventType;
+import net.kyori.adventure.sound.Sound;
 import net.mcauth.AuthServer.Util.Event.Event;
 import net.mcauth.AuthServer.Util.WorldGen.OptionsModern;
 import net.minestom.server.entity.Player;
 import net.minestom.server.event.player.PlayerHandAnimationEvent;
 import net.minestom.server.event.player.PlayerMoveEvent;
+import net.minestom.server.sound.SoundEvent;
 
 public class MenuInteractEvent {
 
@@ -15,6 +18,8 @@ public class MenuInteractEvent {
         OptionsModern options = OptionsModern.optionsModern.get(player);
 
         if (event.getNewPosition().sameView(player.getPreviousPosition())) return;
+
+        if (options.isNewUpdate()) player.playSound(Sound.sound(SoundEvent.UI_BUTTON_CLICK, Sound.Source.MASTER, 0.5f, 1.0f));
 
         options.updateOnChange();
 
