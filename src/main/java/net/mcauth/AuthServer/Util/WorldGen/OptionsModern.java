@@ -82,12 +82,12 @@ public class OptionsModern {
 
         title.setNoGravity(true);
         title.setInstance(instance, player.getPosition()
-                .add(0.0d, 3.5d, 5.0d)
+                .add(0.0d, 3.9d, 5.0d)
                 .withView(180.0f, 10.0f));
 
         description.setNoGravity(true);
         description.setInstance(instance, player.getPosition()
-                .add(0.0d, 2.8d, 5.0d)
+                .add(0.0d, 3.2d, 5.0d)
                 .withView(180.0f, 10.0f));
 
         title.editEntityMeta(TextDisplayMeta.class, meta -> {
