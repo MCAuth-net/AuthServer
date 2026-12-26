@@ -270,6 +270,27 @@ public class OptionsModern {
 
         });
 
+        denyTitle.editEntityMeta(TextDisplayMeta.class, meta -> {
+
+            meta.setText(Component.text("Decline", TextColor.color(0xff0000)));
+            meta.setShadow(true);
+            meta.setAlignment(TextDisplayMeta.Alignment.CENTER);
+            meta.setBillboardRenderConstraints(AbstractDisplayMeta.BillboardConstraints.FIXED);
+            meta.setScale(new Vec(1.3d));
+
+        });
+
+        denyDescription.editEntityMeta(TextDisplayMeta.class, meta -> {
+
+            meta.setText(Component.text("Decline if it was \nnot you."));
+            meta.setShadow(true);
+            meta.setAlignment(TextDisplayMeta.Alignment.CENTER);
+            meta.setBillboardRenderConstraints(AbstractDisplayMeta.BillboardConstraints.FIXED);
+            meta.setBackgroundColor(0x00000000);
+            meta.setScale(new Vec(1.1d));
+
+        });
+
         denyTitle.setNoGravity(true);
         denyTitle.setInstance(instance, player.getPosition()
                 .add(-2.75d, 2.5d, 3.7d)
@@ -317,6 +338,19 @@ public class OptionsModern {
 
         }
 
+        if (canChose) {
+
+            boolean isLooking = isLookingAt(player, denyButton);
+
+            denyButton.editEntityMeta(BlockDisplayMeta.class, meta -> {
+
+                meta.setBlockState(canChose ? Block.REDSTONE_BLOCK : Block.COAL_BLOCK);
+                meta.setHasGlowingEffect(isLooking);
+
+            });
+
+        }
+
         if (onAgree) {
 
             boolean isLooking = isLookingAt(player, confirmButton);
@@ -335,40 +369,6 @@ public class OptionsModern {
 
             denyButton.editEntityMeta(BlockDisplayMeta.class, meta -> {
 
-                meta.setHasGlowingEffect(isLooking);
-
-            });
-
-        }
-
-        denyTitle.editEntityMeta(TextDisplayMeta.class, meta -> {
-
-            meta.setText(Component.text("Decline", TextColor.color(0xff0000)));
-            meta.setShadow(true);
-            meta.setAlignment(TextDisplayMeta.Alignment.CENTER);
-            meta.setBillboardRenderConstraints(AbstractDisplayMeta.BillboardConstraints.FIXED);
-            meta.setScale(new Vec(1.3d));
-
-        });
-
-        denyDescription.editEntityMeta(TextDisplayMeta.class, meta -> {
-
-            meta.setText(Component.text("Decline if it was \nnot you."));
-            meta.setShadow(true);
-            meta.setAlignment(TextDisplayMeta.Alignment.CENTER);
-            meta.setBillboardRenderConstraints(AbstractDisplayMeta.BillboardConstraints.FIXED);
-            meta.setBackgroundColor(0x00000000);
-            meta.setScale(new Vec(1.1d));
-
-        });
-
-        if (canChose) {
-
-            boolean isLooking = isLookingAt(player, denyButton);
-
-            denyButton.editEntityMeta(BlockDisplayMeta.class, meta -> {
-
-                meta.setBlockState(canChose ? Block.REDSTONE_BLOCK : Block.COAL_BLOCK);
                 meta.setHasGlowingEffect(isLooking);
 
             });
@@ -469,6 +469,7 @@ public class OptionsModern {
             meta.setTransformationInterpolationDuration(5);
             meta.setPosRotInterpolationDuration(5);
             meta.setTranslation(new Vec(-2.75d, -0.5d, -2.0d));
+            meta.setScale(Vec.ZERO);
 
         });
 
@@ -477,14 +478,14 @@ public class OptionsModern {
             meta.setTransformationInterpolationStartDelta(1);
             meta.setTransformationInterpolationDuration(5);
             meta.setPosRotInterpolationDuration(5);
-            meta.setScale(new Vec(0.75));
+            meta.setScale(Vec.ZERO);
             meta.setTranslation(new Vec(-2.75d, -0.5d, -2.0d));
 
         });
 
         denyButton.editEntityMeta(BlockDisplayMeta.class, meta -> {
 
-            meta.setScale(new Vec(1.0d));
+            meta.setScale(Vec.ZERO);
             meta.setTransformationInterpolationStartDelta(1);
             meta.setTransformationInterpolationDuration(5);
             meta.setPosRotInterpolationDuration(5);
@@ -559,6 +560,7 @@ public class OptionsModern {
             meta.setTransformationInterpolationStartDelta(1);
             meta.setTransformationInterpolationDuration(5);
             meta.setPosRotInterpolationDuration(5);
+            meta.setScale(new Vec(1.5d));
             meta.setTranslation(Vec.ZERO);
 
         });
