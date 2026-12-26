@@ -35,6 +35,7 @@ public class MenuInteractEvent {
         if (options.hasChosen() && OptionsModern.isLookingAt(player, options.getCancelButton())) options.clickCancel();
         else if (OptionsModern.isLookingAt(player, options.getAgreeButton())) options.clickAgree();
         else if (OptionsModern.isLookingAt(player, options.getDenyButton())) options.clickDeny();
+        else if (OptionsModern.isLookingAt(player, options.getConfirmButton())) options.clickConfirm();
 
     }
 

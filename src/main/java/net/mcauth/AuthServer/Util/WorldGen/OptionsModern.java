@@ -395,6 +395,12 @@ public class OptionsModern {
 
     }
 
+    public Entity getConfirmButton() {
+
+        return confirmButton;
+
+    }
+
     public boolean isOn()  {
 
         return isOn(player.getPosition());
@@ -739,6 +745,114 @@ public class OptionsModern {
         player.playSound(Sound.sound(SoundEvent.ENTITY_EXPERIENCE_ORB_PICKUP, Sound.Source.MASTER, 0.25f, 1.0f));
 
         updateDisplay();
+
+    }
+
+    public void clickConfirm() {
+
+        if (!onAgree && !onDeny) return;
+
+        agreeTitle.editEntityMeta(TextDisplayMeta.class, meta -> {
+
+            meta.setTransformationInterpolationStartDelta(1);
+            meta.setTransformationInterpolationDuration(5);
+            meta.setPosRotInterpolationDuration(5);
+            meta.setScale(Vec.ZERO);
+
+        });
+
+        agreeDescription.editEntityMeta(TextDisplayMeta.class, meta -> {
+
+            meta.setTransformationInterpolationStartDelta(1);
+            meta.setTransformationInterpolationDuration(5);
+            meta.setPosRotInterpolationDuration(5);
+            meta.setScale(Vec.ZERO);
+
+        });
+
+        agreeButton.editEntityMeta(BlockDisplayMeta.class, meta -> {
+
+            meta.setTransformationInterpolationStartDelta(1);
+            meta.setTransformationInterpolationDuration(5);
+            meta.setPosRotInterpolationDuration(5);
+            meta.setScale(Vec.ZERO);
+
+        });
+
+        denyTitle.editEntityMeta(TextDisplayMeta.class, meta -> {
+
+            meta.setTransformationInterpolationStartDelta(1);
+            meta.setTransformationInterpolationDuration(5);
+            meta.setPosRotInterpolationDuration(5);
+            meta.setScale(Vec.ZERO);
+
+        });
+
+        denyDescription.editEntityMeta(TextDisplayMeta.class, meta -> {
+
+            meta.setTransformationInterpolationStartDelta(1);
+            meta.setTransformationInterpolationDuration(5);
+            meta.setPosRotInterpolationDuration(5);
+            meta.setScale(Vec.ZERO);
+
+        });
+
+        denyButton.editEntityMeta(BlockDisplayMeta.class, meta -> {
+
+            meta.setTransformationInterpolationStartDelta(1);
+            meta.setTransformationInterpolationDuration(5);
+            meta.setPosRotInterpolationDuration(5);
+            meta.setScale(Vec.ZERO);
+
+        });
+
+        cancelButton.editEntityMeta(TextDisplayMeta.class, meta -> {
+
+            meta.setTransformationInterpolationDuration(5);
+            meta.setTransformationInterpolationStartDelta(0);
+            meta.setScale(Vec.ZERO);
+
+        });
+
+        title.editEntityMeta(TextDisplayMeta.class, meta -> {
+
+            meta.setTransformationInterpolationDuration(5);
+            meta.setTransformationInterpolationStartDelta(0);
+            meta.setScale(Vec.ZERO);
+
+        });
+
+        description.editEntityMeta(TextDisplayMeta.class, meta -> {
+
+            meta.setTransformationInterpolationDuration(5);
+            meta.setTransformationInterpolationStartDelta(0);
+            meta.setScale(Vec.ZERO);
+
+        });
+
+        confirmButton.setBoundingBox(new BoundingBox(Vec.ZERO, Vec.ZERO));
+
+        Entity newTitle = new Entity(EntityType.TEXT_DISPLAY);
+
+        newTitle.editEntityMeta(TextDisplayMeta.class, meta -> {
+
+            meta.setText(Component.text(onAgree ? "You've logged in successfully!" : onDeny ? "You've denied the login request!" : "An error occurred!"));
+            meta.setBackgroundColor(0x00000000);
+            meta.setHasNoGravity(true);
+            meta.setShadow(true);
+            meta.setScale(new Vec(2.0d));
+
+        });
+
+        newTitle.setInstance(title.getInstance(), title.getPosition());
+
+        this.onDeny = false;
+        this.onAgree = false;
+        this.canChose = false;
+
+        player.playSound(Sound.sound(SoundEvent.ENTITY_PLAYER_LEVELUP, Sound.Source.MASTER, 0.75f, 1.0f));
+
+        unlockPlayer(player);
 
     }
 
