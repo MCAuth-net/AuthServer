@@ -519,8 +519,111 @@ public class OptionsModern {
 
     public void clickDeny() {
 
-        this.onDeny = true;
+        if (!canChose || onAgree || onDeny) return;
+
         this.onAgree = false;
+        this.onDeny = true;
+        this.canChose = false;
+
+        updateDisplay();
+
+        title.editEntityMeta(TextDisplayMeta.class, meta -> {
+
+            meta.setTransformationInterpolationDuration(5);
+            meta.setTransformationInterpolationStartDelta(0);
+            meta.setScale(Vec.ZERO);
+
+        });
+
+        description.editEntityMeta(TextDisplayMeta.class, meta -> {
+
+            meta.setTransformationInterpolationDuration(5);
+            meta.setTransformationInterpolationStartDelta(0);
+            meta.setScale(Vec.ZERO);
+
+        });
+
+        denyTitle.editEntityMeta(TextDisplayMeta.class, meta -> {
+
+            meta.setTransformationInterpolationStartDelta(1);
+            meta.setTransformationInterpolationDuration(5);
+            meta.setPosRotInterpolationDuration(5);
+            meta.setTranslation(new Vec(-2.75d, 1.0d, 1.6d));
+
+        });
+
+        denyDescription.editEntityMeta(TextDisplayMeta.class, meta -> {
+
+            meta.setTransformationInterpolationStartDelta(1);
+            meta.setTransformationInterpolationDuration(5);
+            meta.setPosRotInterpolationDuration(5);
+            meta.setScale(new Vec(0.75));
+            meta.setTranslation(new Vec(-2.75d, 0.70d, 1.6d));
+
+        });
+
+        denyButton.editEntityMeta(BlockDisplayMeta.class, meta -> {
+
+            meta.setScale(new Vec(1.25d));
+            meta.setTransformationInterpolationStartDelta(1);
+            meta.setTransformationInterpolationDuration(5);
+            meta.setPosRotInterpolationDuration(5);
+            meta.setTranslation(new Vec(-2.968d, 1.5d, 2.018d));
+            meta.setHasGlowingEffect(false);
+
+        });
+
+        agreeTitle.editEntityMeta(TextDisplayMeta.class, meta -> {
+
+            meta.setTransformationInterpolationStartDelta(1);
+            meta.setTransformationInterpolationDuration(5);
+            meta.setPosRotInterpolationDuration(5);
+            meta.setTranslation(new Vec(2.75d, -0.5d, -2.0d));
+            meta.setScale(Vec.ZERO);
+
+        });
+
+        agreeDescription.editEntityMeta(TextDisplayMeta.class, meta -> {
+
+            meta.setTransformationInterpolationStartDelta(1);
+            meta.setTransformationInterpolationDuration(5);
+            meta.setPosRotInterpolationDuration(5);
+            meta.setScale(Vec.ZERO);
+            meta.setTranslation(new Vec(2.75d, -0.5d, -2.0d));
+
+        });
+
+        agreeButton.editEntityMeta(BlockDisplayMeta.class, meta -> {
+
+            meta.setScale(Vec.ZERO);
+            meta.setTransformationInterpolationStartDelta(1);
+            meta.setTransformationInterpolationDuration(5);
+            meta.setPosRotInterpolationDuration(5);
+            meta.setTranslation(new Vec(3.0d, 0.5d, -2.0d));
+            meta.setHasGlowingEffect(false);
+
+        });
+
+        cancelButton.editEntityMeta(TextDisplayMeta.class, meta -> {
+
+            meta.setTranslation(new Vec(0.0d, 0.25d, 0.0d));
+
+        });
+
+        denyTitle.setView(180.0f, 30.0f);
+        denyDescription.setView(180.0f, 15.0f);
+
+        confirmButton.setNoGravity(true);
+        confirmButton.setInstance(instance, player.getPosition()
+                .add(-0.6d, 0.75d, 2.0d));
+        confirmButton.setBoundingBox(new BoundingBox(1.3d, 1.3d, 1.3d, Vec.ZERO));
+
+        player.playSound(Sound.sound(SoundEvent.BLOCK_RESPAWN_ANCHOR_CHARGE, Sound.Source.MASTER, 0.75f, 1.0f));
+
+        denyButton.teleport(denyButton.getPosition()
+                .withView(180.0f, 0.0f));
+
+        updateDisplay();
 
     }
 
@@ -531,6 +634,7 @@ public class OptionsModern {
             meta.setTransformationInterpolationStartDelta(1);
             meta.setTransformationInterpolationDuration(5);
             meta.setPosRotInterpolationDuration(5);
+            meta.setScale(new Vec(1.5d));
             meta.setTranslation(Vec.ZERO);
 
         });
@@ -606,6 +710,15 @@ public class OptionsModern {
             meta.setScale(new Vec(1.5d));
 
         });
+
+        denyTitle.setInstance(instance, denyTitle.getPosition()
+                .withView(-165.0f, 0.0f));
+
+        denyDescription.setInstance(instance, denyDescription.getPosition()
+                .withView(-165.0f, 0.0f));
+
+        denyButton.setInstance(instance, denyButton.getPosition()
+                .withView(-165.0f, 0.0f));
 
         agreeTitle.setInstance(instance, agreeTitle.getPosition()
                 .withView(165.0f, 0.0f));
