@@ -46,6 +46,7 @@ public class OptionsModern {
     private Entity denyButton;
 
     private Entity cancelButton;
+    private Entity confirmButton;
 
     public OptionsModern(Player player) {
 
@@ -67,6 +68,8 @@ public class OptionsModern {
         this.denyButton = new Entity(EntityType.BLOCK_DISPLAY);
 
         this.cancelButton = new Entity(EntityType.TEXT_DISPLAY);
+        this.confirmButton = new Entity(EntityType.TEXT_DISPLAY);
+        this.confirmButton.editEntityMeta(TextDisplayMeta.class, meta -> meta.setBackgroundColor(0x00000000));
 
     }
 
@@ -314,6 +317,30 @@ public class OptionsModern {
 
         }
 
+        if (onAgree) {
+
+            boolean isLooking = isLookingAt(player, confirmButton);
+
+            agreeButton.editEntityMeta(BlockDisplayMeta.class, meta -> {
+
+                meta.setHasGlowingEffect(isLooking);
+
+            });
+
+        }
+
+        if (onDeny) {
+
+            boolean isLooking = isLookingAt(player, confirmButton);
+
+            denyButton.editEntityMeta(BlockDisplayMeta.class, meta -> {
+
+                meta.setHasGlowingEffect(isLooking);
+
+            });
+
+        }
+
         denyTitle.editEntityMeta(TextDisplayMeta.class, meta -> {
 
             meta.setText(Component.text("Decline", TextColor.color(0xff0000)));
@@ -376,7 +403,7 @@ public class OptionsModern {
 
     public boolean isOn(Pos position) {
 
-        return isLookingAt(player, position, agreeButton) || isLookingAt(player, position, denyButton) || (isLookingAt(player, position, cancelButton) && hasChosen());
+        return isLookingAt(player, position, agreeButton) || isLookingAt(player, position, denyButton) || (isLookingAt(player, position, cancelButton) && hasChosen()) || (isLookingAt(player, position, confirmButton) && hasChosen());
 
     }
 
@@ -386,6 +413,7 @@ public class OptionsModern {
 
         this.onAgree = true;
         this.onDeny = false;
+        this.canChose = false;
 
         updateDisplay();
 
@@ -431,6 +459,7 @@ public class OptionsModern {
             meta.setTransformationInterpolationDuration(5);
             meta.setPosRotInterpolationDuration(5);
             meta.setTranslation(new Vec(3.6, 1.5d, 1.5d));
+            meta.setHasGlowingEffect(false);
 
         });
 
@@ -460,6 +489,7 @@ public class OptionsModern {
             meta.setTransformationInterpolationDuration(5);
             meta.setPosRotInterpolationDuration(5);
             meta.setTranslation(new Vec(-3.0d, 0.5d, -2.0d));
+            meta.setHasGlowingEffect(false);
 
         });
 
@@ -471,6 +501,11 @@ public class OptionsModern {
 
         agreeTitle.setView(180.0f, 30.0f);
         agreeDescription.setView(180.0f, 15.0f);
+
+        confirmButton.setNoGravity(true);
+        confirmButton.setInstance(instance, player.getPosition()
+                .add(-0.6d, 0.75d, 2.0d));
+        confirmButton.setBoundingBox(new BoundingBox(1.3d, 1.3d, 1.3d, Vec.ZERO));
 
         player.playSound(Sound.sound(SoundEvent.BLOCK_RESPAWN_ANCHOR_CHARGE, Sound.Source.MASTER, 0.75f, 1.0f));
 
@@ -571,16 +606,19 @@ public class OptionsModern {
         });
 
         agreeTitle.setInstance(instance, agreeTitle.getPosition()
-                .withView(165.0f, 0f));
+                .withView(165.0f, 0.0f));
 
         agreeDescription.setInstance(instance, agreeDescription.getPosition()
-                .withView(165.0f, 0f));
+                .withView(165.0f, 0.0f));
 
         agreeButton.setInstance(instance, agreeButton.getPosition()
-                .withView(165.0f, 0f));
+                .withView(165.0f, 0.0f));
+
+        confirmButton.setBoundingBox(new BoundingBox(Vec.ZERO, Vec.ZERO));
 
         this.onDeny = false;
         this.onAgree = false;
+        this.canChose = true;
 
         player.playSound(Sound.sound(SoundEvent.BLOCK_BEACON_DEACTIVATE, Sound.Source.MASTER, 0.75f, 1.0f));
 
