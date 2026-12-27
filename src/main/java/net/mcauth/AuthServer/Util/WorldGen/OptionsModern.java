@@ -5,6 +5,7 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.Style;
 import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.text.format.TextDecoration;
+import net.kyori.adventure.title.Title;
 import net.minestom.server.MinecraftServer;
 import net.minestom.server.collision.BoundingBox;
 import net.minestom.server.color.Color;
@@ -842,20 +843,6 @@ public class OptionsModern {
 
         confirmButton.setBoundingBox(new BoundingBox(Vec.ZERO, Vec.ZERO));
 
-        Entity newTitle = new Entity(EntityType.TEXT_DISPLAY);
-
-        newTitle.editEntityMeta(TextDisplayMeta.class, meta -> {
-
-            meta.setText(Component.text(onAgree ? "You've logged in successfully!" : onDeny ? "You've denied the login request!" : "An error occurred!"));
-            meta.setBackgroundColor(0x00000000);
-            meta.setHasNoGravity(true);
-            meta.setShadow(true);
-            meta.setScale(new Vec(2.0d));
-
-        });
-
-        newTitle.setInstance(title.getInstance(), title.getPosition());
-
         player.playSound(Sound.sound(SoundEvent.ENTITY_PLAYER_LEVELUP, Sound.Source.MASTER, 0.75f, 1.0f));
 
         FireworkExplosion explosion = new FireworkExplosion(
@@ -889,6 +876,8 @@ public class OptionsModern {
 
         }).delay(TaskSchedule.tick(1)).schedule();
 
+        player.sendActionBar(Component.text(onAgree ? "You've logged in successfully!" : onDeny ? "You've denied the login request!" : "An error occurred!", TextColor.color(onAgree ? 0x00ff00 : 0xff0000)));
+
         for (int i = 0; i < 3; i++) {
 
             instance.scheduler().buildTask(() -> {
@@ -911,6 +900,12 @@ public class OptionsModern {
         this.canChose = false;
 
         unlockPlayer(player);
+
+        instance.scheduler().buildTask(() -> {
+
+            player.kick("");
+
+        }).delay(TaskSchedule.tick(120)).schedule();
 
     }
 
