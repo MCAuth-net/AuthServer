@@ -4,3 +4,21 @@ startup:
     events: "Event manager initialized!"
     worlds: "World manager initialized!"
   finish: "Server now available on port {} [{}s]"
+
+menu:
+  modern:
+    components:
+      cancel: "CANCEL"
+      title: "<white><b>Welcome to <#3c8527>MCAuth<white>!"
+      description: "<#b0b0b0>You can log in!"
+      description_timer: "<#b0b0b0>You can log in in <#ffffff><time><#b0b0b0>."
+      agree:
+        title: "<#00ff00>Agree"
+        description: "Are you sure you\nwant to log in?"
+      deny:
+        title: "<#ff0000>Decline"
+        description: "Decline if it was \nnot you."
+    finished:
+      agree: "<#00ff00>You've logged in successfully!"
+      deny: "<#ff0000>You've denied the login request!"
+      error: "<#ff0000>An error occurred!"

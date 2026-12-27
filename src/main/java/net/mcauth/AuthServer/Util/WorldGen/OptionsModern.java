@@ -5,8 +5,9 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.Style;
 import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.text.format.TextDecoration;
-import net.kyori.adventure.title.Title;
-import net.minestom.server.MinecraftServer;
+import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
+import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
+import net.mcauth.AuthServer.Main;
 import net.minestom.server.collision.BoundingBox;
 import net.minestom.server.color.Color;
 import net.minestom.server.component.DataComponents;
@@ -29,13 +30,14 @@ import net.minestom.server.sound.SoundEvent;
 import net.minestom.server.timer.TaskSchedule;
 
 import java.util.HashMap;
-import java.util.Random;
 import java.util.function.Supplier;
 import java.util.List;
 
 public class OptionsModern {
 
     public static HashMap<Player, OptionsModern> optionsModern = new HashMap<>();
+
+    private static Main main = Main.getInstance();
 
     private boolean canChose;
     private Player player;
@@ -103,9 +105,7 @@ public class OptionsModern {
 
         title.editEntityMeta(TextDisplayMeta.class, meta -> {
 
-            meta.setText(Component.text("Welcome to ", Style.style(TextDecoration.BOLD))
-                    .append(Component.text("MCAuth", TextColor.color(0x3c8527)))
-                    .append(Component.text("!", TextColor.color(0xffffff))));
+            meta.setText(main.lang.getComponent("menu.modern.components.title", "<white><b>Welcome to <#3c8527>MCAuth<white>!"));
             meta.setShadow(true);
             meta.setAlignment(TextDisplayMeta.Alignment.CENTER);
             meta.setBillboardRenderConstraints(AbstractDisplayMeta.BillboardConstraints.FIXED);
@@ -119,9 +119,13 @@ public class OptionsModern {
         description.editEntityMeta(TextDisplayMeta.class, meta -> {
 
             meta.setText(
-                    Component.text("You can log in in ", TextColor.color(0xb0b0b0))
-                            .append(Component.text(seconds[0] + "s", TextColor.color(0xffffff)))
-                            .append(Component.text(".", TextColor.color(0xb0b0b0)))
+                    main.lang.getComponent(
+                            "menu.modern.components.description_timer",
+                            "<#b0b0b0>You can log in in <#ffffff><time><#b0b0b0>.",
+                            TagResolver.resolver(
+                                    Placeholder.unparsed("time", seconds[0] + "s")
+                            )
+                    )
             );
             meta.setShadow(true);
             meta.setAlignment(TextDisplayMeta.Alignment.CENTER);
@@ -135,7 +139,7 @@ public class OptionsModern {
 
         cancelButton.editEntityMeta(TextDisplayMeta.class, meta -> {
 
-            meta.setText(Component.text("CANCEL", TextColor.color(0xffffaaaa)));
+            meta.setText(main.lang.getComponent("menu.modern.components.cancel", "CANCEL", TextColor.color(0xffffaaaa)));
             meta.setBackgroundColor(0x77ff0000);
             meta.setShadow(true);
             meta.setTranslation(new Vec(0.0d, -1.0d, 0.0d));
@@ -168,7 +172,10 @@ public class OptionsModern {
                     description.editEntityMeta(TextDisplayMeta.class, meta -> {
 
                         meta.setText(
-                                Component.text("You can log in!", TextColor.color(0xb0b0b0))
+                                main.lang.getComponent(
+                                        "menu.modern.components.description",
+                                        "<#b0b0b0>You can log in!"
+                                )
                         );
 
                     });
@@ -186,9 +193,13 @@ public class OptionsModern {
                 description.editEntityMeta(TextDisplayMeta.class, meta -> {
 
                     meta.setText(
-                            Component.text("You can log in in ", TextColor.color(0xb0b0b0))
-                                    .append(Component.text(seconds[0] + "s", TextColor.color(0xffffff)))
-                                    .append(Component.text(".", TextColor.color(0xb0b0b0)))
+                            main.lang.getComponent(
+                                    "menu.modern.components.description_timer",
+                                    "<#b0b0b0>You can log in in <#ffffff><time><#b0b0b0>.",
+                                    TagResolver.resolver(
+                                            Placeholder.unparsed("time", seconds[0] + "s")
+                                    )
+                            )
                     );
 
                 });
@@ -235,7 +246,7 @@ public class OptionsModern {
 
         agreeTitle.editEntityMeta(TextDisplayMeta.class, meta -> {
 
-            meta.setText(Component.text("Agree", TextColor.color(0x00ff00)));
+            meta.setText(main.lang.getComponent("menu.modern.components.agree.title", "<#00ff00>Agree"));
             meta.setShadow(true);
             meta.setAlignment(TextDisplayMeta.Alignment.CENTER);
             meta.setBillboardRenderConstraints(AbstractDisplayMeta.BillboardConstraints.FIXED);
@@ -245,7 +256,7 @@ public class OptionsModern {
 
         agreeDescription.editEntityMeta(TextDisplayMeta.class, meta -> {
 
-            meta.setText(Component.text("Are you sure you\nwant to log in?"));
+            meta.setText(main.lang.getComponent("menu.modern.components.agree.description", "Are you sure you\nwant to log in?"));
             meta.setShadow(true);
             meta.setAlignment(TextDisplayMeta.Alignment.CENTER);
             meta.setBillboardRenderConstraints(AbstractDisplayMeta.BillboardConstraints.FIXED);
@@ -283,7 +294,7 @@ public class OptionsModern {
 
         denyTitle.editEntityMeta(TextDisplayMeta.class, meta -> {
 
-            meta.setText(Component.text("Decline", TextColor.color(0xff0000)));
+            meta.setText(main.lang.getComponent("menu.modern.components.deny.title", "<#ff0000>Decline", TextColor.color(0xff0000)));
             meta.setShadow(true);
             meta.setAlignment(TextDisplayMeta.Alignment.CENTER);
             meta.setBillboardRenderConstraints(AbstractDisplayMeta.BillboardConstraints.FIXED);
@@ -293,7 +304,7 @@ public class OptionsModern {
 
         denyDescription.editEntityMeta(TextDisplayMeta.class, meta -> {
 
-            meta.setText(Component.text("Decline if it was \nnot you."));
+            meta.setText(main.lang.getComponent("menu.modern.components.deny.description", "Decline if it was \nnot you."));
             meta.setShadow(true);
             meta.setAlignment(TextDisplayMeta.Alignment.CENTER);
             meta.setBillboardRenderConstraints(AbstractDisplayMeta.BillboardConstraints.FIXED);
@@ -328,7 +339,7 @@ public class OptionsModern {
 
             cancelButton.editEntityMeta(TextDisplayMeta.class, meta -> {
 
-                meta.setText(Component.text("CANCEL", TextColor.color(isLooking ? 0xffffffff : 0xffffaaaa)));
+                meta.setText(main.lang.getComponent("menu.modern.components.cancel", "CANCEL", TextColor.color(isLooking ? 0xffffffff : 0xffffaaaa)));
                 meta.setBackgroundColor(isLooking ? 0x77ff4444 : 0x77ff0000);
                 meta.setShadow(true);
 
@@ -876,7 +887,11 @@ public class OptionsModern {
 
         }).delay(TaskSchedule.tick(1)).schedule();
 
-        player.sendActionBar(Component.text(onAgree ? "You've logged in successfully!" : onDeny ? "You've denied the login request!" : "An error occurred!", TextColor.color(onAgree ? 0x00ff00 : 0xff0000)));
+        player.sendActionBar(
+                onAgree
+                        ? main.lang.getComponent("menu.modern.finished.agree", "<#00ff00>You've logged in successfully!")
+                        : main.lang.getComponent("menu.modern.finished.deny", "<#ff0000>You've denied the login request!")
+        );
 
         for (int i = 0; i < 3; i++) {
 
