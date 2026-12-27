@@ -1,6 +1,7 @@
 package net.mcauth.AuthServer;
 
 import com.viaversion.minestom.ViaMinestom;
+import net.mcauth.AuthServer.Util.Config;
 import net.mcauth.AuthServer.Util.Event.EventManager;
 import net.mcauth.AuthServer.Util.WorldGen.WorldManager;
 import net.minestom.server.Auth;
@@ -11,10 +12,12 @@ import org.slf4j.LoggerFactory;
 
 public class Main {
 
+    public static Main instance;
+
     public MinecraftServer server;
     public InstanceManager instanceManager;
     public Logger logger;
-    public static Main instance;
+    public Config config;
 
     void main() {
 
@@ -31,6 +34,10 @@ public class Main {
         EventManager.init();
 
         logger.info("Event manager initialized!");
+
+        config = new Config("MCAuth", "config.yml");
+
+        logger.info("Config initialized!");
 
         WorldManager.init();
 

@@ -18,6 +18,7 @@ dependencies {
     implementation("ch.qos.logback:logback-classic:1.6.10")
     implementation("it.unimi.dsi:fastutil:8.5.19")
     implementation("io.github.classgraph:classgraph:4.8.184")
+    implementation("org.yaml:snakeyaml:2.3")
 }
 
 java {
