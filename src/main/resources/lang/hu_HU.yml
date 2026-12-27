@@ -1,0 +1,24 @@
+startup:
+  init:
+    config: "Config elindítva!"
+    events: "Event manager elindítva!"
+    worlds: "World manager elindítva!"
+  finish: "A szerver elérhető a {} porton [{}s]"
+
+menu:
+  modern:
+    components:
+      cancel: "MÉGSE"
+      title: "<white><b>Üdvözöljük az <#3c8527>MCAuth<white>-on!"
+      description: "<#b0b0b0>Mostmár beléphetsz!"
+      description_timer: "<#b0b0b0>Beléphetsz <#ffffff><time><#b0b0b0> múlva."
+      agree:
+        title: "<#00ff00>Belépés"
+        description: "Biztos vagy benne, hogy\nbe akarsz lépni?"
+      deny:
+        title: "<#ff0000>Elutasítás"
+        description: "Utasítsd el, ha nem\n te voltál."
+    finished:
+      agree: "<#00ff00>Sikeres belépés!"
+      deny: "<#ff0000>Elutasítottad a belépést"
+      error: "<#ff0000>Hiba!"
