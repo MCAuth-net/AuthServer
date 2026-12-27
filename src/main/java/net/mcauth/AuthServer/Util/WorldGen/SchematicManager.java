@@ -55,7 +55,7 @@ public class SchematicManager {
 
             batch.apply(instance, origin, inverse -> {
 
-                main.logger.info("Schematic placed!");
+                main.logger.info(main.lang.getString("schematic.placed", "Schematic placed!"));
                 done.complete(null);
 
             });
@@ -64,7 +64,7 @@ public class SchematicManager {
 
         } catch (Exception e) {
 
-            main.logger.warn("Failed to place schematic {}", map, e);
+            main.logger.warn(main.lang.getString("schematic.failed", "Failed to place schematic {}"), map, e);
             done.completeExceptionally(e);
 
         }
@@ -81,7 +81,7 @@ public class SchematicManager {
 
             if (in == null) {
 
-                main.logger.warn("Schematic not found in resources: {}", path);
+                main.logger.warn(main.lang.getString("schematic.not-found", "Schematic not found in resources: {}"), path);
                 return "";
 
             }

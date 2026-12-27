@@ -6,6 +6,11 @@ startup:
     registered: "Registered {}"
   finish: "Server now available on port {} [{}s]"
 
+schematic:
+  placed: "Schematic placed!"
+  failed: "Failed to place schematic {}"
+  not-found: "Schematic not found in resources: {}"
+
 menu:
   modern:
     components:

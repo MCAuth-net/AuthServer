@@ -6,6 +6,11 @@ startup:
     registered: "{} regisztrálva"
   finish: "A szerver elérhető a {} porton [{}s]"
 
+schematic:
+  placed: "Schematic lerakva!"
+  failed: "Nem sikerült a schematicot lerakni {}"
+  not-found: "A schematicot nem találtuk a resourceok közt: {}"
+
 menu:
   modern:
     components:
