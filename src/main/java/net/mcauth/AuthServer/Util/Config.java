@@ -1,6 +1,9 @@
 package net.mcauth.AuthServer.Util;
 
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.TextColor;
+import net.kyori.adventure.text.minimessage.MiniMessage;
+import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import net.mcauth.AuthServer.Main;
 import org.yaml.snakeyaml.DumperOptions;
 import org.yaml.snakeyaml.Yaml;
@@ -210,7 +213,7 @@ public class Config {
 
         String raw = Objects.toString(get(key), null);
 
-        return raw != null ? Component.text(raw) : null;
+        return raw != null ? MiniMessage.miniMessage().deserialize(raw) : null;
 
     }
 
@@ -218,7 +221,55 @@ public class Config {
 
         String raw = Objects.toString(get(key), null);
 
-        return raw != null ? Component.text(raw) : Component.text(def);
+        return MiniMessage.miniMessage().deserialize(raw != null ? raw : def);
+
+    }
+
+    public Component getComponent(String key, TextColor color) {
+
+        String raw = Objects.toString(get(key), null);
+
+        return raw != null ? MiniMessage.miniMessage().deserialize(raw).color(color) : null;
+
+    }
+
+    public Component getComponent(String key, String def, TextColor color) {
+
+        String raw = Objects.toString(get(key), null);
+
+        return MiniMessage.miniMessage().deserialize(raw != null ? raw : def).color(color);
+
+    }
+
+    public Component getComponent(String key, TagResolver tagResolver) {
+
+        String raw = Objects.toString(get(key), null);
+
+        return raw != null ? MiniMessage.miniMessage().deserialize(raw, tagResolver) : null;
+
+    }
+
+    public Component getComponent(String key, String def, TagResolver tagResolver) {
+
+        String raw = Objects.toString(get(key), null);
+
+        return MiniMessage.miniMessage().deserialize(raw != null ? raw : def, tagResolver);
+
+    }
+
+    public Component getComponent(String key, TextColor color, TagResolver tagResolver) {
+
+        String raw = Objects.toString(get(key), null);
+
+        return raw != null ? MiniMessage.miniMessage().deserialize(raw, tagResolver).color(color) : null;
+
+    }
+
+    public Component getComponent(String key, String def, TextColor color, TagResolver tagResolver) {
+
+        String raw = Objects.toString(get(key), null);
+
+        return MiniMessage.miniMessage().deserialize(raw != null ? raw : def, tagResolver).color(color);
 
     }
 

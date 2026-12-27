@@ -19,6 +19,7 @@ dependencies {
     implementation("it.unimi.dsi:fastutil:8.5.19")
     implementation("io.github.classgraph:classgraph:4.8.184")
     implementation("org.yaml:snakeyaml:2.3")
+    implementation("net.kyori:adventure-text-minimessage:5.2.0")
 }
 
 java {
