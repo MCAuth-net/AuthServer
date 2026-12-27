@@ -3,6 +3,7 @@ startup:
     config: "Config initialized!"
     events: "Event manager initialized!"
     worlds: "World manager initialized!"
+    registered: "Registered {}"
   finish: "Server now available on port {} [{}s]"
 
 menu:

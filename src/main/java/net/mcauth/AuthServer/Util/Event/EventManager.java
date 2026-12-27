@@ -66,7 +66,7 @@ public class EventManager {
 
     private static <E extends net.minestom.server.event.Event> void addListener(Class<E> eventType, Object listener, Method method) {
 
-        main.logger.info("Registered {}", method.getName());
+        main.logger.info(main.lang.getString("", "Registered {}"), method.getName());
 
         MinecraftServer.getGlobalEventHandler().addListener(eventType, event -> {
 

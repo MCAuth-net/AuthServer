@@ -3,6 +3,7 @@ startup:
     config: "Config elindítva!"
     events: "Event manager elindítva!"
     worlds: "World manager elindítva!"
+    registered: "{} regisztrálva"
   finish: "A szerver elérhető a {} porton [{}s]"
 
 menu:
