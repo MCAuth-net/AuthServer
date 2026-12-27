@@ -1,0 +1,6 @@
+startup:
+  init:
+    config: "Config initialized!"
+    events: "Event manager initialized!"
+    worlds: "World manager initialized!"
+  finish: "Server now available on port {} [{}s]"

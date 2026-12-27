@@ -28,11 +28,11 @@ public class Config {
     public Config(String dir, String fileName) {
 
         this.fileName = fileName;
-        this.path = Path.of(dir + "/" + fileName);
+        this.path = Path.of(dir, fileName);
 
         try {
 
-            Files.createDirectory(Path.of(dir));
+            Files.createDirectories(path.getParent());
 
             if (Files.notExists(path)) {
 
@@ -128,11 +128,29 @@ public class Config {
 
     }
 
+    public String getString(String key, String def) {
+
+        return Objects.toString(get(key), def);
+
+    }
+
     public List<String> getStringList(String key) {
 
         Object value = get(key);
 
         if (!(value instanceof List<?>)) return null;
+
+        return ((List<?>) value).stream()
+                .map(item -> Objects.toString(item, null))
+                .collect(Collectors.toList());
+
+    }
+
+    public List<String> getStringList(String key, List<String> def) {
+
+        Object value = get(key);
+
+        if (!(value instanceof List<?>)) return def;
 
         return ((List<?>) value).stream()
                 .map(item -> Objects.toString(item, null))
@@ -152,9 +170,27 @@ public class Config {
 
     }
 
+    public List<Object> getList(String key, List<Object> def) {
+
+        Object value = get(key);
+
+        if (!(value instanceof List<?>)) return def;
+
+        return ((List<?>) value).stream()
+                .map(item -> Objects.toString(item, null))
+                .collect(Collectors.toList());
+
+    }
+
     public Integer getInt(String key) {
 
         return Integer.parseInt(getString(key));
+
+    }
+
+    public Integer getInt(String key, Integer def) {
+
+        return Integer.parseInt(getString(key, String.valueOf(def)));
 
     }
 
@@ -164,11 +200,25 @@ public class Config {
 
     }
 
+    public Long getLong(String key, Long def) {
+
+        return Long.parseLong(getString(key, String.valueOf(def)));
+
+    }
+
     public Component getComponent(String key) {
 
         String raw = Objects.toString(get(key), null);
 
         return raw != null ? Component.text(raw) : null;
+
+    }
+
+    public Component getComponent(String key, String def) {
+
+        String raw = Objects.toString(get(key), null);
+
+        return raw != null ? Component.text(raw) : Component.text(def);
 
     }
 

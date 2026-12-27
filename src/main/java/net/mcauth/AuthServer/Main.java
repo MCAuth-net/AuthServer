@@ -10,6 +10,8 @@ import net.minestom.server.instance.InstanceManager;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.io.IOException;
+
 public class Main {
 
     public static Main instance;
@@ -18,12 +20,32 @@ public class Main {
     public InstanceManager instanceManager;
     public Logger logger;
     public Config config;
+    public Config lang;
 
     void main() {
 
         logger = LoggerFactory.getLogger(Main.class);
 
         logger.info("Starting up MCAuth server...");
+
+        config = new Config("MCAuth", "config.yml");
+
+        String langString = config.getString("server.lang", "en_US");
+
+        try {
+
+            Config language = new Config("MCAuth", "lang/" + langString + ".yml");
+
+            lang = language;
+
+        } catch (Exception e) {
+
+            logger.error("Failed to use lang {}: " + langString, e);
+            lang = new Config("MCAuth", "lang/en_US.yml");
+
+        }
+
+        logger.info(lang.getString("startup.init.config", "Config initialized!"));
 
         long started = System.currentTimeMillis();
 
@@ -33,15 +55,11 @@ public class Main {
 
         EventManager.init();
 
-        logger.info("Event manager initialized!");
-
-        config = new Config("MCAuth", "config.yml");
-
-        logger.info("Config initialized!");
+        logger.info(lang.getString("startup.init.events", "Event manager initialized!"));
 
         WorldManager.init();
 
-        logger.info("World manager initialized!");
+        logger.info(lang.getString("startup.init.worlds", "World manager initialized!"));
 
         ViaMinestom.create().start(
                 server,
@@ -50,7 +68,7 @@ public class Main {
         );
 
         float took = (System.currentTimeMillis() - started) / 1000f;
-        logger.info("Server now available on port {} [{}s]", config.getInt("server.port"), took);
+        logger.info(lang.getString("startup.finish", "Server now available on port {} [{}s]"), config.getInt("server.port"), took);
 
     }
 
