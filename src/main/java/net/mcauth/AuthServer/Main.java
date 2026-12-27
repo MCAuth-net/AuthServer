@@ -43,10 +43,14 @@ public class Main {
 
         logger.info("World manager initialized!");
 
-        ViaMinestom.create().start(server, "0.0.0.0", 25565);
+        ViaMinestom.create().start(
+                server,
+                config.getString("server.address"),
+                config.getInt("server.port")
+        );
 
         float took = (System.currentTimeMillis() - started) / 1000f;
-        logger.info("Server now available on port {} [{}s]", 25565, took);
+        logger.info("Server now available on port {} [{}s]", config.getInt("server.port"), took);
 
     }
 
