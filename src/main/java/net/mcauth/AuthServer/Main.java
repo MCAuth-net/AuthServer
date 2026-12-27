@@ -52,6 +52,7 @@ public class Main {
         server = MinecraftServer.init(new Auth.Online());
         instanceManager = MinecraftServer.getInstanceManager();
         instance = this;
+        server.setBrandName(lang.getString("server.brand", "MCAuth Auth Server"));
 
         EventManager.init();
 
