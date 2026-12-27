@@ -5,7 +5,10 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.Style;
 import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.text.format.TextDecoration;
+import net.minestom.server.MinecraftServer;
 import net.minestom.server.collision.BoundingBox;
+import net.minestom.server.color.Color;
+import net.minestom.server.component.DataComponents;
 import net.minestom.server.coordinate.Pos;
 import net.minestom.server.coordinate.Vec;
 import net.minestom.server.entity.Entity;
@@ -14,13 +17,20 @@ import net.minestom.server.entity.Player;
 import net.minestom.server.entity.metadata.display.AbstractDisplayMeta;
 import net.minestom.server.entity.metadata.display.BlockDisplayMeta;
 import net.minestom.server.entity.metadata.display.TextDisplayMeta;
+import net.minestom.server.entity.metadata.projectile.FireworkRocketMeta;
 import net.minestom.server.instance.Instance;
 import net.minestom.server.instance.block.Block;
+import net.minestom.server.item.ItemStack;
+import net.minestom.server.item.Material;
+import net.minestom.server.item.component.FireworkExplosion;
+import net.minestom.server.item.component.FireworkList;
 import net.minestom.server.sound.SoundEvent;
 import net.minestom.server.timer.TaskSchedule;
 
 import java.util.HashMap;
+import java.util.Random;
 import java.util.function.Supplier;
+import java.util.List;
 
 public class OptionsModern {
 
@@ -846,11 +856,59 @@ public class OptionsModern {
 
         newTitle.setInstance(title.getInstance(), title.getPosition());
 
+        player.playSound(Sound.sound(SoundEvent.ENTITY_PLAYER_LEVELUP, Sound.Source.MASTER, 0.75f, 1.0f));
+
+        FireworkExplosion explosion = new FireworkExplosion(
+                FireworkExplosion.Shape.LARGE_BALL,
+                List.of(new Color(onDeny ? 255 : 0, onAgree ? 255 : 0, 0), new Color(255, 255, 255)),
+                List.of(new Color(onDeny ? 255 : 0, onAgree ? 255 : 0, 0)),
+                true,
+                true
+        );
+
+        ItemStack rocket = ItemStack.of(Material.FIREWORK_ROCKET)
+                .with(DataComponents.FIREWORKS, new FireworkList(1, List.of(explosion)));
+
+        Entity firework = new Entity(EntityType.FIREWORK_ROCKET);
+
+        firework.editEntityMeta(FireworkRocketMeta.class, meta -> {
+
+            meta.setFireworkInfo(rocket);
+
+        });
+
+        firework.setNoGravity(true);
+        firework.setVelocity(new Vec(0, 10, 0));
+
+        firework.setInstance(instance, player.getPosition());
+
+        firework.scheduler().buildTask(() -> {
+
+            firework.triggerStatus((byte) 17);
+            firework.remove();
+
+        }).delay(TaskSchedule.tick(1)).schedule();
+
+        for (int i = 0; i < 3; i++) {
+
+            instance.scheduler().buildTask(() -> {
+
+                firework.setInstance(instance, player.getPosition())
+                        .thenRun(() -> firework.setVelocity(new Vec(0, 15, 0)));
+
+                player.playSound(Sound.sound(SoundEvent.ENTITY_FIREWORK_ROCKET_LAUNCH, Sound.Source.MASTER, 1.0f, 1.0f));
+
+                instance.scheduler().buildTask(firework::remove)
+                        .delay(TaskSchedule.tick(15))
+                        .schedule();
+
+            }).delay(TaskSchedule.tick(10 * i + 1)).schedule();
+
+        }
+
         this.onDeny = false;
         this.onAgree = false;
         this.canChose = false;
-
-        player.playSound(Sound.sound(SoundEvent.ENTITY_PLAYER_LEVELUP, Sound.Source.MASTER, 0.75f, 1.0f));
 
         unlockPlayer(player);
 
