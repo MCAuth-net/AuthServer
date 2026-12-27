@@ -1,5 +1,10 @@
 plugins {
     id("java")
+    id("application")
+}
+
+application {
+    mainClass.set("net.mcauth.AuthServer.Main")
 }
 
 group = "net.mcauth"
