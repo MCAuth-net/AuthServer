@@ -5,6 +5,7 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.Style;
 import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.text.format.TextDecoration;
+import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import net.mcauth.AuthServer.Main;
@@ -910,15 +911,32 @@ public class OptionsModern {
 
         }
 
+        unlockPlayer(player);
+
+        StringBuilder kickStringMessage = new StringBuilder();
+
+        for (String line : main.lang.getStringList("menu.modern.kick." + (onAgree ? "agree" : "deny"))) {
+
+            kickStringMessage.append(line).append("<newline>");
+
+        }
+
+        Component playerHead = MiniMessage.miniMessage().deserialize("<head:" + player.getUuid() + ">");
+        Component kickMessage = MiniMessage.miniMessage().deserialize(
+                kickStringMessage.toString(),
+                TagResolver.resolver(
+                        Placeholder.component("player", playerHead),
+                        Placeholder.unparsed("name", player.getUsername())
+                )
+        );
+
         this.onDeny = false;
         this.onAgree = false;
         this.canChose = false;
 
-        unlockPlayer(player);
-
         instance.scheduler().buildTask(() -> {
 
-            player.kick("");
+            player.kick(kickMessage);
 
         }).delay(TaskSchedule.tick(120)).schedule();
 
