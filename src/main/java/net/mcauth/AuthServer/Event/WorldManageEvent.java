@@ -1,5 +1,6 @@
 package net.mcauth.AuthServer.Event;
 
+import com.viaversion.minestom.ViaMinestom;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.mcauth.AuthServer.Main;
 import net.mcauth.AuthServer.Util.Event.Event;
@@ -79,9 +80,23 @@ public class WorldManageEvent {
 
         main.database.delete("mnemonic:" + mnemonic);
 
-        OptionsModern options = new OptionsModern(player, token);
-        OptionsModern.optionsModern.put(player, options);
-        options.place();
+        if (player.getPlayerConnection().getProtocolVersion() > 762) {
+
+            OptionsModern options = new OptionsModern(player, token);
+            OptionsModern.optionsModern.put(player, options);
+            options.place();
+
+        } else {
+
+            for (String line : main.lang.getStringList("menu.kick.not-supported")) {
+
+                kickStringMessage.append(line).append("<newline>");
+
+            }
+
+            player.kick(MiniMessage.miniMessage().deserialize(kickStringMessage.toString()));
+
+        }
 
     }
 
