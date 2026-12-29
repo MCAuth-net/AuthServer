@@ -35,6 +35,8 @@ public class WorldManager {
 
         }
 
+        main.logger.info(main.lang.getString("startup.init.worlds", "World manager initialized!"));
+
     }
 
     public static Instance loadWorld(String world) {

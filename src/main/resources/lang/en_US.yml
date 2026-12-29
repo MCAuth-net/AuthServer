@@ -4,6 +4,9 @@ startup:
     events: "Event manager initialized!"
     worlds: "World manager initialized!"
     registered: "Registered {}"
+    database:
+      success: "Database initialized!"
+      error: "Failed to initialize db!"
   finish: "Server now available on port {} [{}s]"
 
 schematic:
@@ -55,3 +58,7 @@ menu:
         - "<red>You denied the login!"
         - ""
         - "<white><player></white> <gray><name>"
+
+shutdown:
+  server: "Shutting down..."
+  database: "Closing connections..."

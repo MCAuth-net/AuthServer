@@ -16,6 +16,8 @@ public class EventManager {
         eventHandler = MinecraftServer.getGlobalEventHandler();
         registerAll("net.mcauth.AuthServer.Event");
 
+        main.logger.info(main.lang.getString("startup.init.events", "Event manager initialized!"));
+
     }
 
     public static void registerAll(String packageName) {

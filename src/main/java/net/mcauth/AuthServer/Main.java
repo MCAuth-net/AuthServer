@@ -2,6 +2,7 @@ package net.mcauth.AuthServer;
 
 import com.viaversion.minestom.ViaMinestom;
 import net.mcauth.AuthServer.Util.Config;
+import net.mcauth.AuthServer.Util.Database;
 import net.mcauth.AuthServer.Util.Event.EventManager;
 import net.mcauth.AuthServer.Util.WorldGen.WorldManager;
 import net.minestom.server.Auth;
@@ -21,6 +22,7 @@ public class Main {
     public Logger logger;
     public Config config;
     public Config lang;
+    public Database database;
 
     void main() {
 
@@ -40,7 +42,7 @@ public class Main {
 
         } catch (Exception e) {
 
-            logger.error("Failed to use lang {}: " + langString, e);
+            logger.error("Failed to use lang {}: ", langString, e);
             lang = new Config("MCAuth", "lang/en_US.yml");
 
         }
@@ -52,15 +54,14 @@ public class Main {
         server = MinecraftServer.init(new Auth.Online());
         instanceManager = MinecraftServer.getInstanceManager();
         instance = this;
-        server.setBrandName(lang.getString("server.brand", "MCAuth Auth Server"));
+        MinecraftServer.setBrandName(lang.getString("server.brand", "MCAuth Auth Server"));
 
         EventManager.init();
-
-        logger.info(lang.getString("startup.init.events", "Event manager initialized!"));
-
         WorldManager.init();
 
-        logger.info(lang.getString("startup.init.worlds", "World manager initialized!"));
+        database = new Database();
+
+        database.init();
 
         ViaMinestom.create().start(
                 server,
@@ -70,6 +71,14 @@ public class Main {
 
         float took = (System.currentTimeMillis() - started) / 1000f;
         logger.info(lang.getString("startup.finish", "Server now available on port {} [{}s]"), config.getInt("server.port"), took);
+
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+
+            logger.info(lang.getString("shutdown.server", "Shutting down..."));
+
+            database.close();
+
+        }));
 
     }
 

@@ -25,6 +25,9 @@ dependencies {
     implementation("io.github.classgraph:classgraph:4.8.184")
     implementation("org.yaml:snakeyaml:2.3")
     implementation("net.kyori:adventure-text-minimessage:5.2.0")
+    implementation("org.postgresql:postgresql:42.7.15")
+    implementation("io.lettuce:lettuce-core:8.0.0.BETA2")
+    implementation("com.zaxxer:HikariCP:7.1.0")
 }
 
 java {
