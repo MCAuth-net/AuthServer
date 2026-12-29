@@ -1,5 +1,7 @@
 package net.mcauth.AuthServer.Event;
 
+import net.kyori.adventure.text.minimessage.MiniMessage;
+import net.mcauth.AuthServer.Main;
 import net.mcauth.AuthServer.Util.Event.Event;
 import net.mcauth.AuthServer.Util.WorldGen.OptionsModern;
 import net.mcauth.AuthServer.Util.WorldGen.WorldManager;
@@ -13,6 +15,8 @@ import net.minestom.server.event.player.PlayerSpawnEvent;
 import net.minestom.server.instance.Instance;
 
 public class WorldManageEvent {
+
+    private static Main main = Main.getInstance();
 
     @Event
     public void playerJoinEvent(AsyncPlayerConfigurationEvent event) {
@@ -31,7 +35,51 @@ public class WorldManageEvent {
 
         Player player = event.getPlayer();
 
-        OptionsModern options = new OptionsModern(player);
+        String address = player.getPlayerConnection().getServerAddress();
+        String suffix = main.config.getString("server.suffix", "mcauth.net");
+        String dotSuffix = "." + suffix;
+
+        if (!address.endsWith(dotSuffix)) {
+
+            throw new IllegalArgumentException("Unexpected address: " + address);
+
+        }
+
+        String mnemonic = address.substring(0, address.length() - dotSuffix.length());
+
+        StringBuilder kickStringMessage = new StringBuilder();
+
+        if (mnemonic.isEmpty() || !address.endsWith(suffix)) {
+
+            for (String line : main.lang.getStringList("menu.modern.kick.wrong-address")) {
+
+                kickStringMessage.append(line).append("<newline>");
+
+            }
+
+            player.kick(MiniMessage.miniMessage().deserialize(kickStringMessage.toString()));
+            return;
+
+        }
+
+        if (!main.database.exists("mnemonic:" + mnemonic)) {
+
+            for (String line : main.lang.getStringList("menu.modern.kick.mnemonic-not-found")) {
+
+                kickStringMessage.append(line).append("<newline>");
+
+            }
+
+            player.kick(MiniMessage.miniMessage().deserialize(kickStringMessage.toString()));
+            return;
+
+        }
+
+        String token = main.database.get("mnemonic:" + mnemonic);
+
+        main.database.delete("mnemonic:" + mnemonic);
+
+        OptionsModern options = new OptionsModern(player, token);
         OptionsModern.optionsModern.put(player, options);
         options.place();
 

@@ -1,4 +1,4 @@
-package net.mcauth.AuthServer.Util;
+package net.mcauth.AuthServer.Util.Database;
 
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;

@@ -2,7 +2,7 @@ package net.mcauth.AuthServer;
 
 import com.viaversion.minestom.ViaMinestom;
 import net.mcauth.AuthServer.Util.Config;
-import net.mcauth.AuthServer.Util.Database;
+import net.mcauth.AuthServer.Util.Database.Database;
 import net.mcauth.AuthServer.Util.Event.EventManager;
 import net.mcauth.AuthServer.Util.WorldGen.WorldManager;
 import net.minestom.server.Auth;
@@ -10,8 +10,6 @@ import net.minestom.server.MinecraftServer;
 import net.minestom.server.instance.InstanceManager;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import java.io.IOException;
 
 public class Main {
 

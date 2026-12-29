@@ -2,13 +2,13 @@ package net.mcauth.AuthServer.Util.WorldGen;
 
 import net.kyori.adventure.sound.Sound;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.Style;
 import net.kyori.adventure.text.format.TextColor;
-import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import net.mcauth.AuthServer.Main;
+import net.mcauth.AuthServer.Util.Database.DatabaseCalls;
+import net.mcauth.AuthServer.Util.Event.Event;
 import net.minestom.server.collision.BoundingBox;
 import net.minestom.server.color.Color;
 import net.minestom.server.component.DataComponents;
@@ -40,8 +40,9 @@ public class OptionsModern {
 
     private static Main main = Main.getInstance();
 
-    private boolean canChose;
     private Player player;
+    private String token;
+    private boolean canChose;
     private Instance instance;
 
     private boolean onAgree;
@@ -62,11 +63,12 @@ public class OptionsModern {
     private Entity cancelButton;
     private Entity confirmButton;
 
-    public OptionsModern(Player player) {
+    public OptionsModern(Player player, String token) {
 
-        this.canChose = false;
         this.player = player;
+        this.token = token;
         this.instance = player.getInstance();
+        this.canChose = false;
 
         this.inTransition = false;
 
@@ -915,9 +917,29 @@ public class OptionsModern {
 
         StringBuilder kickStringMessage = new StringBuilder();
 
-        for (String line : main.lang.getStringList("menu.modern.kick." + (onAgree ? "agree" : "deny"))) {
+        if (onAgree && DatabaseCalls.createToken(player.getUuid(), token, player.getPlayerConnection())) {
 
-            kickStringMessage.append(line).append("<newline>");
+            for (String line : main.lang.getStringList("menu.modern.kick.agree")) {
+
+                kickStringMessage.append(line).append("<newline>");
+
+            }
+
+        } else if (onDeny) {
+
+            for (String line : main.lang.getStringList("menu.modern.kick.deny")) {
+
+                kickStringMessage.append(line).append("<newline>");
+
+            }
+
+        } else {
+
+            for (String line : main.lang.getStringList("menu.modern.kick.error")) {
+
+                kickStringMessage.append(line).append("<newline>");
+
+            }
 
         }
 
