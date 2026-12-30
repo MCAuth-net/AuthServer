@@ -4,6 +4,7 @@ import com.viaversion.minestom.ViaMinestom;
 import net.mcauth.AuthServer.Util.Config;
 import net.mcauth.AuthServer.Util.Database.Database;
 import net.mcauth.AuthServer.Util.Event.EventManager;
+import net.mcauth.AuthServer.Util.IPManager;
 import net.mcauth.AuthServer.Util.WorldGen.WorldManager;
 import net.minestom.server.Auth;
 import net.minestom.server.MinecraftServer;
@@ -56,6 +57,7 @@ public class Main {
 
         EventManager.init();
         WorldManager.init();
+        IPManager.init();
 
         database = new Database();
 

@@ -6,8 +6,8 @@ server:
   suffix: "localhost"
   icon: "icon.png"
   players:
-    current: 0
-    max: 0
+    current: 69
+    max: 420
 
 database:
   local: false

@@ -7,6 +7,7 @@ startup:
     database:
       success: "Database initialized!"
       error: "Failed to initialize db!"
+    ip: "IP database initialized!"
   finish: "Server now available on port {} [{}s]"
 
 server:

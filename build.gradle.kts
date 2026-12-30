@@ -1,6 +1,7 @@
 plugins {
     id("java")
     id("application")
+    id("com.gradleup.shadow") version "9.0.0"
 }
 
 application {
@@ -28,6 +29,7 @@ dependencies {
     implementation("org.postgresql:postgresql:42.7.15")
     implementation("io.lettuce:lettuce-core:8.0.0.BETA2")
     implementation("com.zaxxer:HikariCP:7.1.0")
+    implementation("com.maxmind.geoip2:geoip2:5.0.0")
 }
 
 java {
