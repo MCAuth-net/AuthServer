@@ -1,0 +1,119 @@
+startup:
+  init:
+    config: "Konfiguration geladen!"
+    events: "Event-Manager initialisiert!"
+    worlds: "Welten-Manager initialisiert!"
+    registered: "{} registriert"
+    database:
+      success: "Datenbank initialisiert!"
+      error: "Datenbank konnte nicht initialisiert werden!"
+    ip: "IP-Datenbank initialisiert!"
+    language:
+      success: "{} Sprachen geladen!"
+      error: "Sprachverwaltung konnte nicht initialisiert werden"
+  finish: "Server ist jetzt auf Port {} erreichbar [{}s]"
+
+server:
+  motd:
+    first: "<#3c8527><b>MCAuth</b> <white>Verifizierungsserver"
+    second: "<red>Nicht beitreten, wenn du das nicht warst!"
+
+schematic:
+  placed: "Schematic platziert!"
+  failed: "Schematic konnte nicht platziert werden: {}"
+  not-found: "Schematic nicht in den Ressourcen gefunden: {}"
+
+menu:
+  modern:
+    components:
+      cancel: "ABBRECHEN"
+      title: "<white><b>Willkommen bei <#3c8527>MCAuth<white>!"
+      description: "<#b0b0b0>Du kannst dich jetzt anmelden!"
+      description_timer: "<#b0b0b0>Du kannst dich in <#ffffff><time><#b0b0b0> anmelden."
+      agree:
+        title: "<#00ff00>Bestätigen"
+        description: "Möchtest du dich\nwirklich anmelden?"
+      deny:
+        title: "<#ff0000>Ablehnen"
+        description: "Lehne ab, wenn du\ndas nicht warst."
+    finished:
+      agree: "<#00ff00>Erfolgreich angemeldet!"
+      deny: "<#ff0000>Du hast die Anmeldeanfrage abgelehnt!"
+      error: "<#ff0000>Ein Fehler ist aufgetreten!"
+    kick:
+      agree:
+        - "<#00ff00>█████████"
+        - "<#00ff00>███████<white>█<#00ff00>█"
+        - "<#00ff00>██████<white>██<#00ff00>█"
+        - "<#00ff00>█████<white>██<#00ff00>██"
+        - "<#00ff00>█<white>██<#00ff00>█<white>██<#00ff00>███"
+        - "<#00ff00>██<white>███<#00ff00>████"
+        - "<#00ff00>███<white>█<#00ff00>█████"
+        - "<#00ff00>█████████"
+        - ""
+        - "<green>Du hast dich erfolgreich angemeldet!"
+        - ""
+        - "<white><player></white> <gray><name>"
+      deny:
+        - "<#00ff00>█████████"
+        - "<#00ff00>███████<white>█<#00ff00>█"
+        - "<#00ff00>██████<white>██<#00ff00>█"
+        - "<#00ff00>█████<white>██<#00ff00>██"
+        - "<#00ff00>█<white>██<#00ff00>█<white>██<#00ff00>███"
+        - "<#00ff00>██<white>███<#00ff00>████"
+        - "<#00ff00>███<white>█<#00ff00>█████"
+        - "<#00ff00>█████████"
+        - ""
+        - "<red>Du hast die Anmeldung abgelehnt!"
+        - ""
+        - "<white><player></white> <gray><name>"
+      error:
+        - "<#ff0000>████████"
+        - "<#ff0000>███<white>██<#ff0000>███"
+        - "<#ff0000>███<white>██<#ff0000>███"
+        - "<#ff0000>███<white>██<#ff0000>███"
+        - "<#ff0000>███<white>██<#ff0000>███"
+        - "<#ff0000>████████"
+        - "<#ff0000>███<white>██<#ff0000>███"
+        - "<#ff0000>████████"
+        - ""
+        - "<red>Ein Fehler ist aufgetreten!"
+        - ""
+        - "<white><player></white> <gray><name>"
+      mnemonic-not-found:
+        - "<#ff0000>████████"
+        - "<#ff0000>███<white>██<#ff0000>███"
+        - "<#ff0000>███<white>██<#ff0000>███"
+        - "<#ff0000>███<white>██<#ff0000>███"
+        - "<#ff0000>███<white>██<#ff0000>███"
+        - "<#ff0000>████████"
+        - "<#ff0000>███<white>██<#ff0000>███"
+        - "<#ff0000>████████"
+        - ""
+        - "<red>Dieser Code existiert nicht!"
+      wrong-address:
+        - "<#ff0000>████████"
+        - "<#ff0000>███<white>██<#ff0000>███"
+        - "<#ff0000>███<white>██<#ff0000>███"
+        - "<#ff0000>███<white>██<#ff0000>███"
+        - "<#ff0000>███<white>██<#ff0000>███"
+        - "<#ff0000>████████"
+        - "<#ff0000>███<white>██<#ff0000>███"
+        - "<#ff0000>████████"
+        - ""
+        - "<red>Dieses Token existiert nicht!"
+    not-supported:
+      - "<#ff0000>████████"
+      - "<#ff0000>███<white>██<#ff0000>███"
+      - "<#ff0000>███<white>██<#ff0000>███"
+      - "<#ff0000>███<white>██<#ff0000>███"
+      - "<#ff0000>███<white>██<#ff0000>███"
+      - "<#ff0000>████████"
+      - "<#ff0000>███<white>██<#ff0000>███"
+      - "<#ff0000>████████"
+      - ""
+      - "<red>Diese Version wird noch nicht unterstützt! Bitte versuche es mit einer neueren Version!"
+
+shutdown:
+  server: "Wird heruntergefahren..."
+  database: "Verbindungen werden geschlossen..."

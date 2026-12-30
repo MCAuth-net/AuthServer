@@ -1,30 +1,119 @@
 startup:
   init:
-    config: "Config elindítva!"
-    events: "Event manager elindítva!"
-    worlds: "World manager elindítva!"
+    config: "Konfiguráció betöltve!"
+    events: "Eseménykezelő elindítva!"
+    worlds: "Világkezelő elindítva!"
     registered: "{} regisztrálva"
+    database:
+      success: "Adatbázis elindítva!"
+      error: "Nem sikerült elindítani az adatbázist!"
+    ip: "IP-adatbázis elindítva!"
+    language:
+      success: "{} nyelv betöltve!"
+      error: "Nem sikerült elindítani a nyelvkezelőt"
   finish: "A szerver elérhető a {} porton [{}s]"
+
+server:
+  motd:
+    first: "<#3c8527><b>MCAuth</b> <white>hitelesítő szerver"
+    second: "<red>Ne csatlakozz, ha nem te voltál!"
 
 schematic:
   placed: "Schematic lerakva!"
-  failed: "Nem sikerült a schematicot lerakni {}"
-  not-found: "A schematicot nem találtuk a resourceok közt: {}"
+  failed: "Nem sikerült lerakni a schematicot: {}"
+  not-found: "A schematic nem található a resource-ok között: {}"
 
 menu:
   modern:
     components:
       cancel: "MÉGSE"
-      title: "<white><b>Üdvözöljük az <#3c8527>MCAuth<white>-on!"
-      description: "<#b0b0b0>Mostmár beléphetsz!"
+      title: "<white><b>Üdvözlünk az <#3c8527>MCAuth<white>-on!"
+      description: "<#b0b0b0>Most már beléphetsz!"
       description_timer: "<#b0b0b0>Beléphetsz <#ffffff><time><#b0b0b0> múlva."
       agree:
         title: "<#00ff00>Belépés"
         description: "Biztos vagy benne, hogy\nbe akarsz lépni?"
       deny:
         title: "<#ff0000>Elutasítás"
-        description: "Utasítsd el, ha nem\n te voltál."
+        description: "Utasítsd el, ha\nnem te voltál."
     finished:
       agree: "<#00ff00>Sikeres belépés!"
-      deny: "<#ff0000>Elutasítottad a belépést"
-      error: "<#ff0000>Hiba!"
+      deny: "<#ff0000>Elutasítottad a belépési kérelmet!"
+      error: "<#ff0000>Hiba történt!"
+    kick:
+      agree:
+        - "<#00ff00>█████████"
+        - "<#00ff00>███████<white>█<#00ff00>█"
+        - "<#00ff00>██████<white>██<#00ff00>█"
+        - "<#00ff00>█████<white>██<#00ff00>██"
+        - "<#00ff00>█<white>██<#00ff00>█<white>██<#00ff00>███"
+        - "<#00ff00>██<white>███<#00ff00>████"
+        - "<#00ff00>███<white>█<#00ff00>█████"
+        - "<#00ff00>█████████"
+        - ""
+        - "<green>Sikeresen beléptél!"
+        - ""
+        - "<white><player></white> <gray><name>"
+      deny:
+        - "<#00ff00>█████████"
+        - "<#00ff00>███████<white>█<#00ff00>█"
+        - "<#00ff00>██████<white>██<#00ff00>█"
+        - "<#00ff00>█████<white>██<#00ff00>██"
+        - "<#00ff00>█<white>██<#00ff00>█<white>██<#00ff00>███"
+        - "<#00ff00>██<white>███<#00ff00>████"
+        - "<#00ff00>███<white>█<#00ff00>█████"
+        - "<#00ff00>█████████"
+        - ""
+        - "<red>Elutasítottad a belépést!"
+        - ""
+        - "<white><player></white> <gray><name>"
+      error:
+        - "<#ff0000>████████"
+        - "<#ff0000>███<white>██<#ff0000>███"
+        - "<#ff0000>███<white>██<#ff0000>███"
+        - "<#ff0000>███<white>██<#ff0000>███"
+        - "<#ff0000>███<white>██<#ff0000>███"
+        - "<#ff0000>████████"
+        - "<#ff0000>███<white>██<#ff0000>███"
+        - "<#ff0000>████████"
+        - ""
+        - "<red>Hiba történt!"
+        - ""
+        - "<white><player></white> <gray><name>"
+      mnemonic-not-found:
+        - "<#ff0000>████████"
+        - "<#ff0000>███<white>██<#ff0000>███"
+        - "<#ff0000>███<white>██<#ff0000>███"
+        - "<#ff0000>███<white>██<#ff0000>███"
+        - "<#ff0000>███<white>██<#ff0000>███"
+        - "<#ff0000>████████"
+        - "<#ff0000>███<white>██<#ff0000>███"
+        - "<#ff0000>████████"
+        - ""
+        - "<red>Ez a kód nem létezik!"
+      wrong-address:
+        - "<#ff0000>████████"
+        - "<#ff0000>███<white>██<#ff0000>███"
+        - "<#ff0000>███<white>██<#ff0000>███"
+        - "<#ff0000>███<white>██<#ff0000>███"
+        - "<#ff0000>███<white>██<#ff0000>███"
+        - "<#ff0000>████████"
+        - "<#ff0000>███<white>██<#ff0000>███"
+        - "<#ff0000>████████"
+        - ""
+        - "<red>Ez a token nem létezik!"
+    not-supported:
+      - "<#ff0000>████████"
+      - "<#ff0000>███<white>██<#ff0000>███"
+      - "<#ff0000>███<white>██<#ff0000>███"
+      - "<#ff0000>███<white>██<#ff0000>███"
+      - "<#ff0000>███<white>██<#ff0000>███"
+      - "<#ff0000>████████"
+      - "<#ff0000>███<white>██<#ff0000>███"
+      - "<#ff0000>████████"
+      - ""
+      - "<red>Ez a verzió még nem támogatott! Próbáld újra egy újabb verzióval!"
+
+shutdown:
+  server: "Leállítás..."
+  database: "Kapcsolatok lezárása..."
