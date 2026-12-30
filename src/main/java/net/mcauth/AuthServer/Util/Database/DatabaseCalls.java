@@ -14,6 +14,8 @@ public class DatabaseCalls {
 
     public static Long getUser(UUID uuid) {
 
+        if (main.config.getBoolean("database.local", false)) return 1L;
+
         try {
 
             List<Long> ids = main.database.query(
@@ -51,6 +53,8 @@ public class DatabaseCalls {
 
 
     public static boolean createToken(UUID uuid, String token, PlayerConnection connection) {
+
+        if (main.config.getBoolean("database.local", false)) return true;
 
         try {
 

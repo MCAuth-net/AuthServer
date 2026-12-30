@@ -4,8 +4,13 @@ server:
   lang: "en_US"
   brand: "MCAuth Auth Server"
   suffix: "localhost"
+  icon: "icon.png"
+  players:
+    current: 0
+    max: 0
 
 database:
+  local: false
   postgres:
     host: "localhost"
     port: 5432

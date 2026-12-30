@@ -40,15 +40,22 @@ public class WorldManageEvent {
         String suffix = main.config.getString("server.suffix", "mcauth.net");
         String dotSuffix = "." + suffix;
 
+        StringBuilder kickStringMessage = new StringBuilder();
+
         if (!address.endsWith(dotSuffix)) {
 
-            throw new IllegalArgumentException("Unexpected address: " + address);
+            for (String line : main.lang.getStringList("menu.modern.kick.wrong-address")) {
+
+                kickStringMessage.append(line).append("<newline>");
+
+            }
+
+            player.kick(MiniMessage.miniMessage().deserialize(kickStringMessage.toString()));
+            return;
 
         }
 
         String mnemonic = address.substring(0, address.length() - dotSuffix.length());
-
-        StringBuilder kickStringMessage = new StringBuilder();
 
         if (mnemonic.isEmpty() || !address.endsWith(suffix)) {
 

@@ -9,6 +9,11 @@ startup:
       error: "Failed to initialize db!"
   finish: "Server now available on port {} [{}s]"
 
+server:
+  motd:
+    first: "<#3c8527><b>MCAuth</b> <white>verification server"
+    second: "<red>Don't join if it wasn't you!"
+
 schematic:
   placed: "Schematic placed!"
   failed: "Failed to place schematic {}"

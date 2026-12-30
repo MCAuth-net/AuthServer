@@ -209,6 +209,18 @@ public class Config {
 
     }
 
+    public Boolean getBoolean(String key) {
+
+        return Boolean.parseBoolean(getString(key, null));
+
+    }
+
+    public Boolean getBoolean(String key, Boolean def) {
+
+        return Boolean.parseBoolean(getString(key, String.valueOf(def)));
+
+    }
+
     public Component getComponent(String key) {
 
         String raw = Objects.toString(get(key), null);

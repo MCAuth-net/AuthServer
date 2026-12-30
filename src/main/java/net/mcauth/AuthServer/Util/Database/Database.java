@@ -26,6 +26,8 @@ public class Database {
 
     public void init() {
 
+        if (main.config.getBoolean("database.local", false)) return;
+
         // Postgres
 
         HikariConfig config = new HikariConfig();
@@ -106,6 +108,8 @@ public class Database {
 
     public int update(String sql, Object... params) throws SQLException {
 
+        if (main.config.getBoolean("database.local", false)) return 1;
+
         try (Connection conn = postgresSource.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql)) {
 
             bind(stmt, params);
@@ -117,6 +121,8 @@ public class Database {
 
     private void bind(PreparedStatement stmt, Object... params) throws SQLException {
 
+        if (main.config.getBoolean("database.local", false)) return;
+
         for (int i = 0; i < params.length; i++) {
 
             stmt.setObject(i + 1, params[i]);
@@ -127,11 +133,14 @@ public class Database {
 
     public void set(String key, String value) {
 
+        if (main.config.getBoolean("database.local", false)) return;
         redisConnection.sync().set(key, value);
 
     }
 
     public void set(String key, String value, Duration ttl) {
+
+        if (main.config.getBoolean("database.local", false)) return;
 
         redisConnection.sync().setex(key, ttl.toSeconds(), value);
 
@@ -139,11 +148,15 @@ public class Database {
 
     public String get(String key) {
 
+        if (main.config.getBoolean("database.local", false)) return "meow";
+
         return redisConnection.sync().get(key);
 
     }
 
     public boolean delete(String key) {
+
+        if (main.config.getBoolean("database.local", false)) return true;
 
         return redisConnection.sync().del(key) > 0;
 
@@ -151,11 +164,15 @@ public class Database {
 
     public boolean exists(String key) {
 
+        if (main.config.getBoolean("database.local", false)) return true;
+
         return redisConnection.sync().exists(key) > 0;
 
     }
 
     public void close() {
+
+        if (main.config.getBoolean("database.local", false)) return;
 
         main.logger.info(main.lang.getString("shutdown.database", "Closing connections..."));
 
