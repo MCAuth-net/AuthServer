@@ -37,6 +37,14 @@ java {
     toolchain.languageVersion.set(JavaLanguageVersion.of(25))
 }
 
+tasks.shadowJar {
+    archiveFileName.set("AuthServer.jar")
+    mergeServiceFiles()
+    filesMatching("META-INF/services/**") {
+        duplicatesStrategy = DuplicatesStrategy.INCLUDE
+    }
+}
+
 tasks.test {
     useJUnitPlatform()
 }

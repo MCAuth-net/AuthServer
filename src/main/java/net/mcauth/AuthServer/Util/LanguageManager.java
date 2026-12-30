@@ -3,11 +3,11 @@ package net.mcauth.AuthServer.Util;
 import net.mcauth.AuthServer.Main;
 
 import java.io.IOException;
+import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.URL;
-import java.nio.file.DirectoryStream;
-import java.nio.file.Files;
-import java.nio.file.Path;
+import java.nio.file.*;
+import java.util.Map;
 import java.util.HashMap;
 
 public class LanguageManager {
@@ -24,28 +24,45 @@ public class LanguageManager {
 
         try {
 
-            Path langDir = Path.of(url.toURI());
+            URI uri = url.toURI();
 
-            DirectoryStream<Path> stream = Files.newDirectoryStream(langDir);
+            if (uri.getScheme().equals("jar")) {
 
-            int size = 0;
+                try (FileSystem jar = FileSystems.newFileSystem(uri, Map.of())) {
+
+                    loadFolder(jar.getPath("/lang"));
+
+                }
+
+            } else {
+
+                loadFolder(Path.of(uri));
+
+            }
+
+            main.logger.info(main.lang.getString("startup.init.language.success", "Loaded {} languages!"), languages.size());
+
+        } catch (IOException | URISyntaxException e) {
+
+            main.logger.error(main.lang.getString("startup.init.language.error", "Failed to initialize language manager"), e);
+
+        }
+
+    }
+
+    private static void loadFolder(Path langDir) throws IOException {
+
+        try (DirectoryStream<Path> stream = Files.newDirectoryStream(langDir, "*.yml")) {
 
             for (Path file : stream) {
 
                 if (!Files.isRegularFile(file)) continue;
 
-                Config language = new Config("MCAuth", "lang/" + file.getFileName().toString());
-                languages.put(file.getFileName().toString().replace(".yml", ""), language);
-
-                size++;
+                String name = file.getFileName().toString();
+                Config language = new Config("MCAuth", "lang/" + name);
+                languages.put(name.replace(".yml", "").toLowerCase(), language);
 
             }
-
-            main.logger.info(main.lang.getString("startup.init.language.success", "Loaded {} languages!"), size);
-
-        } catch (IOException | URISyntaxException e) {
-
-            main.logger.error(main.lang.getString("startup.init.language.error", "Failed to initialize language manager"));
 
         }
 

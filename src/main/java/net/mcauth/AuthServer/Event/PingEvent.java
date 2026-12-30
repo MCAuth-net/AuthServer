@@ -1,7 +1,5 @@
 package net.mcauth.AuthServer.Event;
 
-import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
-import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
 import net.mcauth.AuthServer.Main;
 import net.mcauth.AuthServer.Util.Config;
 import net.mcauth.AuthServer.Util.Event.Event;
