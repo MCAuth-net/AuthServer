@@ -5,6 +5,7 @@ import net.mcauth.AuthServer.Util.Config;
 import net.mcauth.AuthServer.Util.Database.Database;
 import net.mcauth.AuthServer.Util.Event.EventManager;
 import net.mcauth.AuthServer.Util.IPManager;
+import net.mcauth.AuthServer.Util.LanguageManager;
 import net.mcauth.AuthServer.Util.WorldGen.WorldManager;
 import net.minestom.server.Auth;
 import net.minestom.server.MinecraftServer;
@@ -31,20 +32,7 @@ public class Main {
 
         config = new Config("MCAuth", "config.yml");
 
-        String langString = config.getString("server.lang", "en_US");
-
-        try {
-
-            Config language = new Config("MCAuth", "lang/" + langString + ".yml");
-
-            lang = language;
-
-        } catch (Exception e) {
-
-            logger.error("Failed to use lang {}: ", langString, e);
-            lang = new Config("MCAuth", "lang/en_US.yml");
-
-        }
+        lang = new Config("MCAuth", "lang/en.yml");
 
         logger.info(lang.getString("startup.init.config", "Config initialized!"));
 
@@ -58,6 +46,7 @@ public class Main {
         EventManager.init();
         WorldManager.init();
         IPManager.init();
+        LanguageManager.init();
 
         database = new Database();
 

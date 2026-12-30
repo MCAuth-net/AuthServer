@@ -30,6 +30,7 @@ dependencies {
     implementation("io.lettuce:lettuce-core:8.0.0.BETA2")
     implementation("com.zaxxer:HikariCP:7.1.0")
     implementation("com.maxmind.geoip2:geoip2:5.0.0")
+    implementation("com.ibm.icu:icu4j:79.1")
 }
 
 java {

@@ -8,6 +8,9 @@ startup:
       success: "Database initialized!"
       error: "Failed to initialize db!"
     ip: "IP database initialized!"
+    language:
+      success: "Loaded {} languages!"
+      error: "Failed to initialize language manager"
   finish: "Server now available on port {} [{}s]"
 
 server:

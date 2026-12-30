@@ -1,12 +1,16 @@
 package net.mcauth.AuthServer.Util;
 
+import com.ibm.icu.util.ULocale;
 import com.maxmind.geoip2.DatabaseReader;
 import com.maxmind.geoip2.exception.GeoIp2Exception;
 import net.mcauth.AuthServer.Main;
+import net.minestom.server.entity.Player;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.InetAddress;
+import java.net.InetSocketAddress;
+import java.net.SocketAddress;
 
 public class IPManager {
 
@@ -50,6 +54,33 @@ public class IPManager {
             return null;
 
         }
+
+    }
+
+    public static String getLanguage(String stringAddress) {
+
+        String country = getCountry(stringAddress);
+
+        if (country == null) return null;
+
+        String language = ULocale.addLikelySubtags(new ULocale("und", country))
+                .getLanguage();
+
+        return language.isEmpty() || language.equals("und") ? null : language;
+
+    }
+
+    public static String pingLanguage(SocketAddress remote) {
+
+        if (remote instanceof InetSocketAddress socket && socket.getAddress() != null) {
+
+            String language = getLanguage(socket.getAddress().getHostAddress());
+
+            if (language != null) return language;
+
+        }
+
+        return "en";
 
     }
 
