@@ -3,7 +3,7 @@ server:
   port: 25565
   brand: "MCAuth Auth Server"
   suffix: "localhost"
-  icon: "icon.png"
+  icon: "server-icon.png"
   players:
     current: 69
     max: 420
