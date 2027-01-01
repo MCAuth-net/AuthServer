@@ -15,6 +15,7 @@ repositories {
     mavenLocal()
     mavenCentral()
     maven("https://repo.viaversion.com")
+    maven("https://repo.papermc.io/repository/maven-public/")
 }
 
 dependencies {
@@ -31,6 +32,10 @@ dependencies {
     implementation("com.zaxxer:HikariCP:7.1.0")
     implementation("com.maxmind.geoip2:geoip2:5.0.0")
     implementation("com.ibm.icu:icu4j:79.1")
+    implementation(platform("io.papermc.pearl:pearl-bom:0.0.2"))
+    implementation("io.papermc.pearl:pearl-console-log4j")
+
+    runtimeOnly("org.jline:jline-terminal-ffm:4.7.1")
 }
 
 java {

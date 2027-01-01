@@ -1,7 +1,9 @@
 package net.mcauth.AuthServer;
 
 import com.viaversion.minestom.ViaMinestom;
+import io.papermc.pearl.console.log4j.ConsoleShutdown;
 import net.mcauth.AuthServer.Util.Config;
+import net.mcauth.AuthServer.Util.Command.Console;
 import net.mcauth.AuthServer.Util.Database.Database;
 import net.mcauth.AuthServer.Util.Event.EventManager;
 import net.mcauth.AuthServer.Util.IPManager;
@@ -46,6 +48,7 @@ public class Main {
         instance = this;
         MinecraftServer.setBrandName(lang.getString("server.brand", "MCAuth Auth Server"));
 
+        Console.init();
         EventManager.init();
         WorldManager.init();
         IPManager.init();
@@ -64,11 +67,15 @@ public class Main {
         float took = (System.currentTimeMillis() - started) / 1000f;
         logger.info(lang.getString("startup.finish", "Server now available on port {} [{}s]"), config.getInt("server.port"), took);
 
+        ConsoleShutdown.disableDefaultHooks();
+
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
 
             logger.info(lang.getString("shutdown.server", "Shutting down..."));
 
             database.close();
+
+            ConsoleShutdown.shutdown();
 
         }));
 
