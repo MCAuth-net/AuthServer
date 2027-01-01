@@ -3,14 +3,12 @@ package net.mcauth.AuthServer.Util.Command;
 import io.papermc.pearl.console.ConsoleKeys;
 import io.papermc.pearl.console.PearlConsole;
 import io.papermc.pearl.console.log4j.PearlConsoleAppender;
-import net.mcauth.AuthServer.Command.Help;
+import net.mcauth.AuthServer.Command.*;
 import net.mcauth.AuthServer.Main;
 import net.minestom.server.MinecraftServer;
 import org.jline.reader.LineReader;
-import org.jline.reader.impl.completer.StringsCompleter;
 
 import java.nio.file.Path;
-import java.util.Locale;
 
 public class Console {
 
@@ -21,6 +19,7 @@ public class Console {
     public static void init() {
 
         commands.register(new Help(commands));
+        commands.register(new Languages());
 
         console = PearlConsole.builder()
                 .logger(main.logger)

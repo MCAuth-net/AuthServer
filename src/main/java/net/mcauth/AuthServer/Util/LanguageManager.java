@@ -7,8 +7,7 @@ import java.net.URI;
 import java.net.URISyntaxException;
 import java.net.URL;
 import java.nio.file.*;
-import java.util.Map;
-import java.util.HashMap;
+import java.util.*;
 
 public class LanguageManager {
 
@@ -75,6 +74,12 @@ public class LanguageManager {
         if (language == null) return main.lang;
 
         return language;
+
+    }
+
+    public static Set<String> allLanguages() {
+
+        return languages.keySet();
 
     }
 
