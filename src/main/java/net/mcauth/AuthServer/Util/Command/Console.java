@@ -21,6 +21,7 @@ public class Console {
         commands.register(new Help(commands));
         commands.register(new Languages());
         commands.register(new Stop(Console::stop));
+        commands.register(new ListPlayers());
 
         console = PearlConsole.builder()
                 .logger(main.logger)

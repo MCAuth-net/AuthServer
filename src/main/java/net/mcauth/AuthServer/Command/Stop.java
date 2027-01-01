@@ -4,7 +4,7 @@ import net.mcauth.AuthServer.Util.Command.Command;
 
 public class Stop extends Command {
 
-    private Runnable stopFunction;
+    private final Runnable stopFunction;
 
     public Stop(Runnable stopFunction) {
 
