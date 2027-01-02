@@ -40,8 +40,8 @@ public class Main {
 
         long started = System.currentTimeMillis();
 
-        System.setProperty("minestom.proxy-protocol.mutable", "true");
-        System.setProperty("minestom.proxy-protocol.required.mutable", "true");
+        System.setProperty("minestom.proxy-protocol", "true");
+        System.setProperty("minestom.proxy-protocol.required", "true");
 
         server = MinecraftServer.init(new Auth.Online());
         instanceManager = MinecraftServer.getInstanceManager();
